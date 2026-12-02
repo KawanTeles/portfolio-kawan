@@ -20,7 +20,7 @@ export function CTAFinal() {
           <p className="font-mono text-xs uppercase tracking-widest text-steel">[10] VAMOS CONSTRUIR</p>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] text-text sm:text-7xl">
+          <h2 className="mt-5 font-display text-[clamp(2.25rem,9vw,4.5rem)] font-extrabold uppercase leading-[0.95] text-text">
             Pronto para <span className="font-black text-outline">automatizar</span> seu negócio?
           </h2>
         </Reveal>
@@ -36,7 +36,7 @@ export function CTAFinal() {
         </div>
 
         <Reveal delay={0.3} className="mt-6">
-          <a href={`mailto:${site.email}`} className="font-mono text-xs uppercase tracking-wider text-muted underline-offset-4 hover:text-orange hover:underline">
+          <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider text-muted underline-offset-4 hover:text-orange hover:underline">
             ou envie um e-mail: {site.email}
           </a>
         </Reveal>

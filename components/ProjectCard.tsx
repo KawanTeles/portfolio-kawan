@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { Project } from "@/data/site";
 import { cn } from "@/lib/utils";
@@ -40,12 +42,26 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
   const imageBlock = (
     <div
       className={cn(
-        "relative w-full overflow-hidden bg-gradient-to-br saturate-[0.75]",
+        "relative w-full overflow-hidden bg-gradient-to-br",
+        !project.image && "saturate-[0.75]",
         isCompact ? "aspect-[4/3] shrink-0 lg:aspect-auto lg:h-full lg:w-2/5" : "aspect-[4/3]",
         project.gradient
       )}
     >
-      <div className="absolute inset-0 bg-blueprint opacity-50 transition-transform duration-500 group-hover:scale-110" />
+      {project.image ? (
+        <>
+          <Image
+            src={project.image}
+            alt={`Print do site ${project.title}`}
+            fill
+            sizes={isCompact ? "(max-width: 1024px) 100vw, 40vw" : "(max-width: 640px) 85vw, 420px"}
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-bg/30" />
+        </>
+      ) : (
+        <div className="absolute inset-0 bg-blueprint opacity-50 transition-transform duration-500 group-hover:scale-110" />
+      )}
       <span className="absolute left-4 top-4 font-mono text-xs font-bold uppercase tracking-widest text-amber">
         {project.category}
       </span>
@@ -73,13 +89,27 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
         </div>
       </div>
 
-      <div className={cn("flex flex-wrap gap-2", isCompact ? "mt-4" : "mt-5")}>
-        {project.tags.map((tag) => (
-          <span key={tag} className="font-mono text-[10px] uppercase tracking-wider text-muted">
-            #{tag}
-          </span>
-        ))}
-      </div>
+      {project.tags.length > 0 && (
+        <div className={cn("flex flex-wrap gap-2", isCompact ? "mt-4" : "mt-5")}>
+          {project.tags.map((tag) => (
+            <span key={tag} className="font-mono text-[10px] uppercase tracking-wider text-muted">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {project.url && (
+        <Link
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor-hover
+          className="mt-5 inline-flex w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
+        >
+          Ver site →
+        </Link>
+      )}
     </div>
   );
 
@@ -92,7 +122,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
       data-cursor-hover
       className={cn(
         "group relative overflow-hidden rounded-2xl border border-line bg-surface",
-        isCompact ? "flex flex-col lg:h-[66vh] lg:flex-row" : "flex flex-col",
+        isCompact ? "flex flex-col lg:h-[66svh] lg:flex-row" : "flex flex-col",
         className
       )}
     >

@@ -62,7 +62,7 @@ function ServiceCardContent({ service }: { service: Service }) {
         target="_blank"
         rel="noopener noreferrer"
         data-cursor-hover
-        className="mt-6 inline-flex w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
+        className="mt-6 inline-flex min-h-11 w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
       >
         {service.cta}
       </Link>
@@ -135,11 +135,11 @@ function PinnedServices() {
 
   return (
     <div ref={wrapperRef} className="relative hidden lg:block" style={{ height: "300vh" }}>
-      <div className="sticky top-24 h-[calc(100vh-120px)] overflow-hidden px-6">
+      <div className="sticky top-24 h-[calc(100svh-120px)] overflow-hidden px-6">
         <div className="mx-auto flex h-full max-w-6xl flex-col justify-center">
           <div className="mb-10">
             <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text lg:text-5xl">
+            <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
               Como eu <span className="font-black text-orange">posso ajudar</span>
             </h2>
             <ProgressMarks progress={scrollYProgress} />
@@ -168,7 +168,7 @@ function StackedServices() {
     <div className="lg:hidden">
       <Reveal>
         <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
-        <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
+        <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
           Como eu <span className="font-black text-orange">posso ajudar</span>
         </h2>
       </Reveal>

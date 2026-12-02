@@ -14,7 +14,8 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Conversar no WhatsApp"
       data-cursor-hover
-      className="group fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center"
+      style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
+      className="group fixed right-6 z-40 flex h-14 w-14 items-center justify-center"
     >
       <span className="absolute inset-0 rounded-full border-2 border-orange animate-pulse-ring" />
       <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-orange text-[#0b0e11] transition-transform group-hover:scale-105">

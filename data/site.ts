@@ -8,20 +8,21 @@ export const site = {
   initials: "KS",
   role: "Desenvolvedor Full Stack & Automações com IA",
   roleWords: ["AUTOMAÇÕES", "SISTEMAS", "INTEGRAÇÕES"],
-  location: "Brasil · Remoto",
-  /** Usada só no relógio ao vivo do rodapé. Troque se eu morar em outro lugar. */
-  city: "São Paulo",
-  timezone: "America/Sao_Paulo",
+  location: "Arapiraca, AL · Remoto",
+  /** Usada só no relógio ao vivo do rodapé. */
+  city: "Arapiraca",
+  timezone: "America/Maceio",
   email: "kawanvictortelesdasilvasilva@gmail.com",
   whatsapp: {
-    number: "5500000000000",
-    display: "+55 (00) 00000-0000",
+    number: "5582998343617",
+    display: "+55 (82) 99834-3617",
     message: "Olá! Vi seu portfólio e quero conversar sobre um projeto.",
   },
   socials: [
+    // TODO: troque pelos seus links reais de GitHub e LinkedIn quando tiver.
     { label: "GitHub", href: "https://github.com/" },
     { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "Instagram", href: "https://instagram.com/" },
+    { label: "Instagram", href: "https://www.instagram.com/kawan_167m/" },
   ],
 };
 
@@ -61,48 +62,51 @@ export type Project = {
   delivery: string;
   tags: string[];
   gradient: string;
+  /** Print real do site, em public/images/projects. Se vazio, usa o gradiente como placeholder. */
+  image?: string;
+  url?: string;
 };
 
+/**
+ * Projetos reais. `challenge`/`delivery`/`tags` estão com texto provisório —
+ * troque assim que você mandar a descrição de cada um.
+ */
 export const projects: Project[] = [
   {
-    slug: "atendimento-ia",
-    title: "Atendimento Automático com IA",
-    category: "Automação",
-    description: "Bot de WhatsApp com IA para qualificação de leads e agendamento automático.",
-    challenge: "Equipe perdia horas respondendo as mesmas perguntas e esquecia de dar retorno a leads frios.",
-    delivery: "Fluxo de atendimento 24/7 com IA, integração de agenda e CRM, reduzindo tempo de resposta de horas para segundos.",
-    tags: ["Next.js", "OpenAI API", "WhatsApp API", "n8n"],
-    gradient: "from-[#2a1608] via-[#1a2028] to-[#0b0e11]",
+    slug: "espaco-zoe",
+    title: "Espaço Zoe",
+    category: "Clínica",
+    description: "Site institucional para clínica de atendimento terapêutico multidisciplinar.",
+    challenge: "Descrição completa em breve.",
+    delivery: "Descrição completa em breve.",
+    tags: [],
+    gradient: "from-[#1a2a24] via-[#1a2028] to-[#0b0e11]",
+    image: "/images/projects/espacozoe.png",
+    url: "https://espacozoeoficial.com.br/",
   },
   {
-    slug: "painel-operacional",
-    title: "Painel Operacional em Tempo Real",
-    category: "Dashboard",
-    description: "Dashboard de métricas operacionais com atualização em tempo real para equipe de logística.",
-    challenge: "Dados espalhados em planilhas diferentes, decisões tomadas com informação defasada em até 1 dia.",
-    delivery: "Painel único com dados em tempo real, alertas automáticos e exportação de relatórios.",
-    tags: ["React", "Node.js", "PostgreSQL", "WebSockets"],
-    gradient: "from-[#0d1f2e] via-[#1a2028] to-[#0b0e11]",
-  },
-  {
-    slug: "e-commerce-headless",
-    title: "E-commerce Headless de Alta Performance",
+    slug: "loja-kvt",
+    title: "Loja KVT",
     category: "E-commerce",
-    description: "Loja virtual headless com carregamento abaixo de 1s e integração de pagamentos.",
-    challenge: "Plataforma antiga lenta, carrinho abandonado alto e checkout confuso.",
-    delivery: "Nova loja Next.js com SSR, checkout simplificado e +32% de conversão no primeiro mês.",
-    tags: ["Next.js", "Stripe", "Tailwind CSS", "Vercel"],
-    gradient: "from-[#261409] via-[#1a2028] to-[#0b0e11]",
+    description: "Loja virtual de produtos personalizados em impressão 3D: chaveiros, miniaturas e brindes.",
+    challenge: "Descrição completa em breve.",
+    delivery: "Descrição completa em breve.",
+    tags: [],
+    gradient: "from-[#1c1030] via-[#1a2028] to-[#0b0e11]",
+    image: "/images/projects/lojakvt.png",
+    url: "https://lojaoficialkvt.netlify.app/",
   },
   {
-    slug: "integracao-erp",
-    title: "Integração de ERP com Automação de Estoque",
-    category: "Integração",
-    description: "Pipeline de sincronização automática entre ERP, e-commerce e marketplace.",
-    challenge: "Estoque divergente entre canais causava vendas de produtos sem disponibilidade.",
-    delivery: "Sincronização automática a cada 5 minutos entre todos os canais, zero divergência de estoque.",
-    tags: ["Python", "APIs REST", "Docker", "AWS"],
-    gradient: "from-[#0f1a2e] via-[#1a2028] to-[#0b0e11]",
+    slug: "focus",
+    title: "Focus",
+    category: "Aplicativo",
+    description: "Aplicativo web para organizar rotina, hábitos e acompanhar evolução pessoal.",
+    challenge: "Descrição completa em breve.",
+    delivery: "Descrição completa em breve.",
+    tags: [],
+    gradient: "from-[#201a30] via-[#1a2028] to-[#0b0e11]",
+    image: "/images/projects/cronograma.png",
+    url: "https://meu-cronograma-five.vercel.app/login",
   },
 ];
 
@@ -188,13 +192,13 @@ export const services: Service[] = [
   },
 ];
 
-export type HowItWorksStep = { n: string; title: string; text: string };
+export type HowItWorksStep = { n: string; title: string; text: string; timeframe: string };
 
 export const howItWorks = {
   steps: [
-    { n: "01", title: "Conversa inicial", text: "Você me conta o problema, eu devolvo um plano claro e um prazo realista." },
-    { n: "02", title: "Construção em ciclos", text: "Entrego partes funcionando toda semana, não só uma entrega lá no final." },
-    { n: "03", title: "Lançamento e ajuste", text: "Coloco no ar, acompanho os primeiros dias e ajusto o que for preciso." },
+    { n: "01", title: "Conversa inicial", text: "Você me conta o problema, eu devolvo um plano claro e um prazo realista.", timeframe: "Dia 1" },
+    { n: "02", title: "Construção em ciclos", text: "Entrego partes funcionando toda semana, não só uma entrega lá no final.", timeframe: "Toda semana" },
+    { n: "03", title: "Lançamento e ajuste", text: "Coloco no ar, acompanho os primeiros dias e ajusto o que for preciso.", timeframe: "Dias seguintes" },
   ] as HowItWorksStep[],
   cta: "Iniciar conversa agora",
   waText: "Oi! Vi o \"Como funciona\" no seu site e quero começar uma conversa.",

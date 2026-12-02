@@ -25,7 +25,7 @@ export function BeforeAfter() {
       <div className="mx-auto max-w-5xl px-6">
         <Reveal className="mb-14 text-center">
           <p className="font-mono text-xs uppercase tracking-widest text-steel">[07] TRANSFORMAÇÃO</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
+          <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
             Antes <span className="text-outline">×</span> <span className="font-black text-orange">Depois</span>
           </h2>
         </Reveal>

@@ -35,7 +35,7 @@ function StackedCard({ project, index }: { project: Project; index: number }) {
     <div
       ref={ref}
       style={{ top: topOffset(index), zIndex: index + 1 }}
-      className="sticky flex min-h-[80vh] items-center justify-center px-6"
+      className="sticky flex min-h-[80svh] items-center justify-center px-6"
     >
       <motion.div style={{ scale, filter }} className="w-full max-w-5xl">
         <ProjectCard project={project} index={index} variant="compact" className="w-full" />
@@ -91,7 +91,7 @@ export function Projects() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-widest text-steel">[05] PROJETOS</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
+          <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
             Soluções que <span className="font-black text-orange">entregam resultado</span>
           </h2>
         </Reveal>

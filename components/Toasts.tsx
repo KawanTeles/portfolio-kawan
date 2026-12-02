@@ -36,7 +36,7 @@ export function Toasts() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed right-4 top-20 z-[70] flex w-full max-w-xs flex-col items-end sm:right-6">
+    <div className="pointer-events-none fixed right-4 top-20 z-[70] flex max-w-[calc(100vw-2rem)] flex-col items-end sm:right-6">
       <AnimatePresence>
         {current && (
           <motion.div

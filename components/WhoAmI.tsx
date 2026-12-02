@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "./ui/Reveal";
 import { Button } from "./ui/Button";
@@ -34,7 +35,7 @@ export function WhoAmI() {
     <section id="quem-sou-eu" className="relative py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-[0.8fr_1fr]">
         <div ref={frameRef} className="relative mx-auto w-full max-w-xs">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-surface saturate-[0.6]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-surface saturate-[0.85]">
             <motion.div
               initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
               whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
@@ -42,8 +43,17 @@ export function WhoAmI() {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0"
             >
-              <motion.div style={{ y: parallaxY }} className="absolute inset-[-10%] bg-gradient-to-br from-[#2a1608] via-surface-2 to-bg" />
-              <div className="absolute inset-0 bg-blueprint opacity-60" />
+              <motion.div style={{ y: parallaxY }} className="absolute inset-[-10%]">
+                <Image
+                  src="/images/kawan.jpg"
+                  alt={site.name}
+                  fill
+                  sizes="(max-width: 1024px) 80vw, 320px"
+                  className="object-cover"
+                  priority
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-t from-bg/40 via-transparent to-transparent" />
             </motion.div>
           </div>
 
@@ -64,7 +74,7 @@ export function WhoAmI() {
             [02] QUEM SOU EU
           </Reveal>
           <Reveal delay={0.08}>
-            <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.02] text-text sm:text-5xl">
+            <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.02] text-text">
               {site.name}
             </h2>
           </Reveal>
@@ -93,7 +103,7 @@ export function WhoAmI() {
                   rel="noopener noreferrer"
                   data-cursor-hover
                   aria-label={s.label}
-                  className="text-muted transition-all hover:-translate-y-1 hover:text-orange"
+                  className="flex h-11 w-11 items-center justify-center text-muted transition-all hover:-translate-y-1 hover:text-orange"
                 >
                   <SocialIcon label={s.label} />
                 </a>

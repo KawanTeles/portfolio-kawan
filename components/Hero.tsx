@@ -44,7 +44,7 @@ export function Hero() {
           <Typewriter text="[01] DISPONÍVEL PARA NOVOS PROJETOS" speed={28} />
         </p>
 
-        <h1 className="max-w-5xl font-display text-[13vw] font-extrabold uppercase leading-[0.95] tracking-tight text-text sm:text-[9vw] lg:text-[6.2vw]">
+        <h1 className="max-w-5xl font-display text-[clamp(2.75rem,13vw,7rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-text">
           <span className="block overflow-hidden">
             <motion.span
               initial={{ y: "110%" }}
@@ -67,7 +67,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-3 flex h-[1.3em] items-center overflow-hidden font-display text-[7vw] font-extrabold uppercase tracking-tight sm:text-[4vw] lg:text-[2.6vw]">
+        <div className="mt-3 flex h-[1.3em] items-center overflow-hidden font-display text-[clamp(1.5rem,7vw,3.25rem)] font-extrabold uppercase tracking-tight">
           <span className="mr-3 text-muted">especialista em</span>
           <AnimatePresence mode="wait">
             <motion.span

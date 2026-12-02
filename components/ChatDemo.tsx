@@ -119,7 +119,7 @@ export function ChatDemo() {
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-steel">[06] AUTOMAÇÃO</p>
           <Reveal>
-            <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
+            <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
               Atendimento <span className="font-black text-orange">automático</span> com IA
             </h2>
           </Reveal>
@@ -151,11 +151,14 @@ export function ChatDemo() {
                     initial={{ opacity: 0, y: 16, scale: 0.9 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    className={cn("flex flex-col gap-1", msg.from === "client" ? "items-end self-end" : "items-start self-start")}
+                    className={cn(
+                      "flex max-w-[85%] flex-col gap-1",
+                      msg.from === "client" ? "items-end self-end" : "items-start self-start"
+                    )}
                   >
                     <div
                       className={cn(
-                        "max-w-[230px] rounded-2xl px-4 py-2.5 text-sm",
+                        "rounded-2xl px-4 py-2.5 text-sm",
                         msg.from === "client" ? "rounded-br-sm bg-orange text-[#0b0e11]" : "rounded-bl-sm bg-surface-2 text-text"
                       )}
                     >

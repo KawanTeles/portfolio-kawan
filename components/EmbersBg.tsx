@@ -45,7 +45,8 @@ export function EmbersBg() {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const isMobile = () => window.innerWidth < 768;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const isMobile = () => window.innerWidth < 768 || isCoarsePointer;
 
     let embers: Ember[] = [];
     let nodes: Node[] = [];
@@ -88,8 +89,8 @@ export function EmbersBg() {
     }
 
     function init() {
-      const emberCount = isMobile() ? 28 : 60;
-      const nodeCount = isMobile() ? 14 : 25;
+      const emberCount = isMobile() ? 20 : 60;
+      const nodeCount = isMobile() ? 10 : 25;
       embers = Array.from({ length: emberCount }, () => {
         const e = makeEmber();
         e.y = Math.random() * height;
@@ -107,18 +108,20 @@ export function EmbersBg() {
         ctx!.fillStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},0.5)`;
         ctx!.fill();
       });
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx!.beginPath();
-            ctx!.moveTo(nodes[i].x, nodes[i].y);
-            ctx!.lineTo(nodes[j].x, nodes[j].y);
-            ctx!.strokeStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},${0.12 * (1 - dist / 120)})`;
-            ctx!.lineWidth = 1;
-            ctx!.stroke();
+      if (!isCoarsePointer) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx!.beginPath();
+              ctx!.moveTo(nodes[i].x, nodes[i].y);
+              ctx!.lineTo(nodes[j].x, nodes[j].y);
+              ctx!.strokeStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},${0.12 * (1 - dist / 120)})`;
+              ctx!.lineWidth = 1;
+              ctx!.stroke();
+            }
           }
         }
       }
@@ -138,18 +141,20 @@ export function EmbersBg() {
         if (n.y < 0 || n.y > height) n.vy *= -1;
       });
 
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dx = nodes[i].x - nodes[j].x;
-          const dy = nodes[i].y - nodes[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx!.beginPath();
-            ctx!.moveTo(nodes[i].x, nodes[i].y);
-            ctx!.lineTo(nodes[j].x, nodes[j].y);
-            ctx!.strokeStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},${0.14 * (1 - dist / 120)})`;
-            ctx!.lineWidth = 1;
-            ctx!.stroke();
+      if (!isCoarsePointer) {
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx!.beginPath();
+              ctx!.moveTo(nodes[i].x, nodes[i].y);
+              ctx!.lineTo(nodes[j].x, nodes[j].y);
+              ctx!.strokeStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},${0.14 * (1 - dist / 120)})`;
+              ctx!.lineWidth = 1;
+              ctx!.stroke();
+            }
           }
         }
       }

@@ -39,7 +39,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-hover
-              className="font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:text-orange"
+              className="flex min-h-11 items-center font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:text-orange"
             >
               {s.label}
             </a>

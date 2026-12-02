@@ -85,7 +85,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-            className="relative flex h-8 w-8 flex-col items-center justify-center gap-1.5 lg:hidden"
+            className="relative -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-1.5 lg:hidden"
           >
             <span className={cn("h-[2px] w-6 bg-text transition-all", menuOpen && "translate-y-[7px] rotate-45")} />
             <span className={cn("h-[2px] w-6 bg-text transition-all", menuOpen && "opacity-0")} />

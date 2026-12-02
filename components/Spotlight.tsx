@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
 /** Brilho laranja suave que segue o mouse por trás do conteúdo (desktop). Atualiza via CSS var, sem re-render React. */
 export function Spotlight() {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const [coarsePointer, setCoarsePointer] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    setCoarsePointer(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || coarsePointer) return;
     const el = ref.current;
     if (!el) return;
 
@@ -29,9 +34,9 @@ export function Spotlight() {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseleave", handleLeave);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, coarsePointer]);
 
-  if (reducedMotion) return null;
+  if (reducedMotion || coarsePointer) return null;
 
   return (
     <div

@@ -32,7 +32,7 @@ export function AboutManifesto() {
         </Reveal>
 
         <Reveal>
-          <h2 className="font-display text-3xl font-extrabold uppercase leading-[1.05] text-text sm:text-4xl">
+          <h2 className="font-display text-[clamp(1.75rem,5.5vw,2.25rem)] font-extrabold uppercase leading-[1.05] text-text">
             {aboutManifesto.titleBefore}
             <span className="font-black text-orange">{aboutManifesto.titleHighlight}</span>
             {aboutManifesto.titleAfter}
