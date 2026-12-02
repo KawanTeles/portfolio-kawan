@@ -51,7 +51,7 @@ export function FAQ() {
         <Reveal className="mb-14">
           <p className="font-mono text-xs uppercase tracking-widest text-steel">[09] FAQ</p>
           <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
-            Perguntas <span className="text-gradient-orange">frequentes</span>
+            Perguntas <span className="font-black text-orange">frequentes</span>
           </h2>
         </Reveal>
 

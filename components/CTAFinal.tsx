@@ -21,11 +21,11 @@ export function CTAFinal() {
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] text-text sm:text-7xl">
-            Pronto para <span className="text-gradient-orange">automatizar</span> seu negócio?
+            Pronto para <span className="font-black text-outline">automatizar</span> seu negócio?
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-6 max-w-xl text-balance font-body text-base text-muted sm:text-lg">
+          <p className="mt-6 max-w-xl text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
             Me conta o que está travando sua operação hoje. Em até 1 dia útil eu te respondo com um diagnóstico
             inicial e os próximos passos.
           </p>

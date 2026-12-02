@@ -90,9 +90,9 @@ export function Projects() {
     <section id="projetos" className="relative py-28 sm:py-36">
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-steel">[04] PROJETOS</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-steel">[05] PROJETOS</p>
           <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
-            Soluções que <span className="text-gradient-orange">entregam resultado</span>
+            Soluções que <span className="font-black text-orange">entregam resultado</span>
           </h2>
         </Reveal>
       </div>

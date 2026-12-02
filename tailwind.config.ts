@@ -27,15 +27,8 @@ const config: Config = {
         body: ["var(--font-body)"],
         mono: ["var(--font-mono)"],
       },
-      backgroundImage: {
-        "orange-gradient": "linear-gradient(90deg, var(--orange) 0%, var(--amber) 100%)",
-      },
       boxShadow: {
         glow: "0 0 0 1px rgba(255,106,26,0.35), 0 0 32px rgba(255,106,26,0.25)",
-        "glow-steel": "0 0 0 1px rgba(79,140,255,0.35), 0 0 32px rgba(79,140,255,0.2)",
-      },
-      clipPath: {
-        chamfer: "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)",
       },
       keyframes: {
         blink: {

@@ -9,6 +9,9 @@ export const site = {
   role: "Desenvolvedor Full Stack & Automações com IA",
   roleWords: ["AUTOMAÇÕES", "SISTEMAS", "INTEGRAÇÕES"],
   location: "Brasil · Remoto",
+  /** Usada só no relógio ao vivo do rodapé. Troque se eu morar em outro lugar. */
+  city: "São Paulo",
+  timezone: "America/Sao_Paulo",
   email: "kawanvictortelesdasilvasilva@gmail.com",
   whatsapp: {
     number: "5500000000000",
@@ -24,29 +27,30 @@ export const site = {
 
 export const nav = [
   { id: "hero", label: "Início" },
-  { id: "sobre", label: "Sobre" },
+  { id: "quem-sou-eu", label: "Sobre" },
+  { id: "como-funciona", label: "Como funciona" },
   { id: "projetos", label: "Projetos" },
   { id: "atendimento", label: "Automação" },
   { id: "servicos", label: "Serviços" },
-  { id: "processo", label: "Processo" },
   { id: "faq", label: "FAQ" },
   { id: "contato", label: "Contato" },
 ];
 
-export const manifesto = {
-  text: "Eu construo sistemas que trabalham enquanto você dorme. Cada automação é uma linha de produção silenciosa: recebe o pedido, processa, decide, entrega. Nada de retrabalho manual, nada de planilha perdida. Código robusto, testado e pensado para durar — a diferença entre um site bonito e uma operação que realmente funciona está nos detalhes que ninguém vê.",
+/** Seção "Quem sou eu": card de apresentação com foto. */
+export const aboutIntro = {
+  paragraph:
+    "Sou desenvolvedor full stack e toco cada projeto sozinho, do primeiro print ao último ajuste. Gosto de decisão rápida e de ver o sistema rodando cedo, não só lá no final.",
+  tags: ["Next.js", "Automação com IA", "Produtos sob medida"],
+  status: "Disponível para novos projetos",
 };
 
-export const aboutTags = [
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "Python",
-  "IA & LLMs",
-  "Automação de processos",
-  "APIs & Integrações",
-  "Cloud (Vercel/AWS)",
-];
+/** Seção "Sobre mim": título de uma linha (com uma palavra em destaque) + o antigo parágrafo-manifesto. */
+export const aboutManifesto = {
+  titleBefore: "Desenvolvimento orientado a ",
+  titleHighlight: "resultado",
+  titleAfter: ", não a tecnologia pela tecnologia",
+  text: "Eu construo sistemas que trabalham enquanto você dorme. Cada automação é uma linha de produção silenciosa: recebe o pedido, processa, decide, entrega. Nada de retrabalho manual, nada de planilha perdida. Código robusto, testado e pensado para durar — a diferença entre um site bonito e uma operação que realmente funciona está nos detalhes que ninguém vê.",
+};
 
 export type Project = {
   slug: string;
@@ -184,20 +188,17 @@ export const services: Service[] = [
   },
 ];
 
-export type ProcessStep = {
-  number: string;
-  title: string;
-  description: string;
-};
+export type HowItWorksStep = { n: string; title: string; text: string };
 
-export const process: ProcessStep[] = [
-  { number: "01", title: "Diagnóstico", description: "Entendo o processo atual, os gargalos e o resultado que você precisa alcançar." },
-  { number: "02", title: "Arquitetura", description: "Desenho a solução técnica: ferramentas, integrações e fluxo de dados." },
-  { number: "03", title: "Construção", description: "Desenvolvo em ciclos curtos, com entregas visíveis e testáveis a cada etapa." },
-  { number: "04", title: "Testes", description: "Valido cenários reais de uso, incluindo casos extremos e falhas de integração." },
-  { number: "05", title: "Lançamento", description: "Deploy em produção com monitoramento ativo e plano de rollback." },
-  { number: "06", title: "Evolução", description: "Acompanho métricas pós-lançamento e itero com melhorias contínuas." },
-];
+export const howItWorks = {
+  steps: [
+    { n: "01", title: "Conversa inicial", text: "Você me conta o problema, eu devolvo um plano claro e um prazo realista." },
+    { n: "02", title: "Construção em ciclos", text: "Entrego partes funcionando toda semana, não só uma entrega lá no final." },
+    { n: "03", title: "Lançamento e ajuste", text: "Coloco no ar, acompanho os primeiros dias e ajusto o que for preciso." },
+  ] as HowItWorksStep[],
+  cta: "Iniciar conversa agora",
+  waText: "Oi! Vi o \"Como funciona\" no seu site e quero começar uma conversa.",
+};
 
 export type FaqItem = { question: string; answer: string };
 

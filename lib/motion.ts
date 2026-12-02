@@ -39,29 +39,6 @@ export const revealVariants: Variants = {
   visible: { opacity: 1, y: 0, rotateX: 0 },
 };
 
-/** Container para cascata (stagger) de filhos. */
-export function staggerContainer(stagger = 0.08, delayChildren = 0): Variants {
-  return {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: stagger, delayChildren },
-    },
-  };
-}
-
-/** Item de cascata com deslocamento lateral alternável. */
-export function cascadeItem(direction: "left" | "right" = "left"): Variants {
-  const x = direction === "left" ? -24 : 24;
-  return {
-    hidden: { opacity: 0, x },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: DURATION.base, ease: EASE_FORGE },
-    },
-  };
-}
-
 /** Máscara: linha de texto sobe de dentro de uma caixa overflow-hidden. */
 export const maskLineVariants: Variants = {
   hidden: { y: "110%" },

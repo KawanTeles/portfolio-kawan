@@ -13,13 +13,12 @@ type ButtonProps = {
 };
 
 /**
- * Botão angular com chanfro.
- * Primário: fundo laranja sólido + glow no hover.
+ * Primário: fundo laranja sólido + glow no hover (único glow do site).
  * Secundário: borda de aço com fill subindo de baixo para cima no hover.
  */
 export function Button({ children, href, variant = "primary", external = false, className }: ButtonProps) {
   const base =
-    "chamfer-sm group relative inline-flex items-center justify-center gap-2 overflow-hidden px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-wider transition-all duration-300";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-wider transition-all duration-300";
 
   const primary =
     "bg-orange text-[#0b0e11] hover:shadow-glow";

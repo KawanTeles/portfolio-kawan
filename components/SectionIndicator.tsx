@@ -26,7 +26,7 @@ export function SectionIndicator() {
             <span
               className={cn(
                 "block rounded-full border transition-all duration-300",
-                isActive ? "h-3 w-3 border-orange bg-orange shadow-glow" : "h-2 w-2 border-muted bg-transparent group-hover:border-orange"
+                isActive ? "h-3 w-3 border-orange bg-orange" : "h-2 w-2 border-muted bg-transparent group-hover:border-orange"
               )}
             />
           </Link>

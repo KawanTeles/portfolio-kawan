@@ -45,9 +45,9 @@ export function Toasts() {
             exit={{ x: 120, opacity: 0 }}
             transition={{ duration: 0.4, ease: EASE_FORGE }}
             role="status"
-            className="chamfer-sm flex items-center gap-3 border border-line bg-surface/95 px-4 py-3 shadow-glow backdrop-blur-md"
+            className="flex items-center gap-3 rounded-2xl border border-line bg-surface/95 px-4 py-3 backdrop-blur-md"
           >
-            <span className="h-2 w-2 shrink-0 rounded-full bg-amber shadow-glow" />
+            <span className="h-2 w-2 shrink-0 rounded-full bg-amber" />
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-text">{current.title}</p>
               <p className="font-mono text-[11px] text-muted">{current.detail}</p>

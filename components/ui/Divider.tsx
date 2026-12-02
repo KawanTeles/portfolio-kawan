@@ -21,7 +21,7 @@ export function Divider() {
           whileInView={{ left: "100%", opacity: [0, 1, 1, 0] }}
           viewport={VIEWPORT_ONCE}
           transition={{ duration: 1.1, ease: EASE_FORGE }}
-          className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 -translate-x-1/2 rounded-full bg-amber shadow-glow"
+          className="absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 -translate-x-1/2 rounded-full bg-amber"
         />
       </div>
     </div>

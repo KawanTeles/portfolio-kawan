@@ -34,15 +34,9 @@ export function Hero() {
       ref={ref}
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-6 pt-28"
     >
-      {/* Camada técnica de fundo em velocidade diferente (parallax) */}
+      {/* Camada de fundo em velocidade diferente (parallax) */}
       <motion.div style={{ y: layerY }} aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-blueprint" />
-        <span className="absolute left-4 top-32 font-mono text-xs text-muted/50 sm:left-10">
-          LAT 00.000° / LON 00.000°
-        </span>
-        <span className="absolute bottom-24 right-4 font-mono text-xs text-muted/50 sm:right-10">
-          REV. 2026-12 / ST-01
-        </span>
       </motion.div>
 
       <motion.div style={{ scale: titleScale, y: titleY, opacity: contentOpacity }} className="relative z-10 flex flex-col items-center text-center">
@@ -66,7 +60,7 @@ export function Hero() {
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 0.9, ease: EASE_FORGE, delay: 0.22 }}
-              className="block text-gradient-orange"
+              className="block font-black text-outline"
             >
               {site.name.split(" ").slice(1).join(" ")}
             </motion.span>
@@ -90,7 +84,7 @@ export function Hero() {
         </div>
 
         <Reveal delay={0.5}>
-          <p className="mx-auto mt-6 max-w-xl text-balance font-body text-base text-muted sm:text-lg">
+          <p className="mx-auto mt-6 max-w-xl text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
             Construo sistemas, automações e produtos digitais robustos — da arquitetura ao deploy — para negócios que precisam escalar sem aumentar o time.
           </p>
         </Reveal>

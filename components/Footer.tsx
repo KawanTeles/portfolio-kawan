@@ -1,14 +1,28 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { site } from "@/data/site";
+
+/** Formata a hora atual no fuso da cidade configurada em data/site.ts. Só preenche após montar, para não dar mismatch de SSR. */
+function useLocalTime(timeZone: string) {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone });
+    function update() {
+      setTime(formatter.format(new Date()));
+    }
+    update();
+    const id = setInterval(update, 60_000);
+    return () => clearInterval(id);
+  }, [timeZone]);
+
+  return time;
+}
 
 export function Footer() {
   const year = new Date().getFullYear();
-
-  function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  const time = useLocalTime(site.timezone);
 
   return (
     <footer className="relative border-t border-line bg-surface/40 py-10">
@@ -32,18 +46,10 @@ export function Footer() {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={scrollToTop}
-          data-cursor-hover
-          aria-label="Voltar ao topo"
-          className="chamfer-sm group flex items-center gap-2 border border-line px-4 py-2 font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:border-orange hover:text-orange"
-        >
-          Topo
-          <motion.span animate={{ y: [0, -3, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}>
-            ↑
-          </motion.span>
-        </button>
+        <p className="font-mono text-xs text-muted">
+          {site.city}
+          {time && `, ${time}`}
+        </p>
       </div>
     </footer>
   );

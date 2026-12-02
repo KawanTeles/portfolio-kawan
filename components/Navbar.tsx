@@ -42,7 +42,7 @@ export function Navbar() {
         <nav
           aria-label="Navegação principal"
           className={cn(
-            "chamfer relative flex w-full max-w-5xl items-center justify-between border border-line px-5 transition-all duration-300",
+            "relative flex w-full max-w-5xl items-center justify-between rounded-2xl border border-line px-5 transition-all duration-300",
             shrunk ? "bg-surface/80 py-2.5 backdrop-blur-md shadow-[0_1px_0_0_var(--orange)]" : "bg-surface/40 py-4 backdrop-blur-sm"
           )}
         >
@@ -50,7 +50,7 @@ export function Navbar() {
             <span className="text-orange">[</span>{site.initials}<span className="text-orange">]</span>
           </Link>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-5 lg:flex">
             {nav.map((item) => (
               <li key={item.id} className="relative">
                 <Link
@@ -75,7 +75,7 @@ export function Navbar() {
 
           <Link
             href="#contato"
-            className="chamfer-sm hidden border border-orange/60 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-orange transition hover:bg-orange hover:text-[#0b0e11] lg:block"
+            className="hidden rounded-full border border-orange/60 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-orange transition hover:bg-orange hover:text-[#0b0e11] lg:block"
           >
             Contato
           </Link>

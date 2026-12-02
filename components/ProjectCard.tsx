@@ -40,7 +40,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
   const imageBlock = (
     <div
       className={cn(
-        "relative w-full overflow-hidden bg-gradient-to-br",
+        "relative w-full overflow-hidden bg-gradient-to-br saturate-[0.75]",
         isCompact ? "aspect-[4/3] shrink-0 lg:aspect-auto lg:h-full lg:w-2/5" : "aspect-[4/3]",
         project.gradient
       )}
@@ -91,7 +91,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       data-cursor-hover
       className={cn(
-        "corner-brackets chamfer group relative overflow-hidden border border-line bg-surface",
+        "group relative overflow-hidden rounded-2xl border border-line bg-surface",
         isCompact ? "flex flex-col lg:h-[66vh] lg:flex-row" : "flex flex-col",
         className
       )}

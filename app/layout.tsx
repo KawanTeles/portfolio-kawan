@@ -33,6 +33,7 @@ const barlowCondensed = localFont({
     { path: "../public/fonts/barlow-condensed-600.woff2", weight: "600", style: "normal" },
     { path: "../public/fonts/barlow-condensed-700.woff2", weight: "700", style: "normal" },
     { path: "../public/fonts/barlow-condensed-800.woff2", weight: "800", style: "normal" },
+    { path: "../public/fonts/barlow-condensed-900.woff2", weight: "900", style: "normal" },
   ],
   variable: "--font-display",
   display: "swap",

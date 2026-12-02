@@ -3,16 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import Link from "next/link";
-import { services, site, type Service, type ServiceIcon } from "@/data/site";
+import { services, site, type Service } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-
-const ICON_PATHS: Record<ServiceIcon, string> = {
-  presenca: "M2 4H18V14H2V4Z M7 17H13 M10 14V17",
-  automacao: "M3 4H17V13H9L5 17V13H3V4Z M6.5 7.5H13.5 M6.5 10H11",
-  sistemas: "M3 17V9 M8 17V4 M13 17V12 M18 17V7",
-};
 
 /** Janelas de progresso (0–1) em que cada card entra, dentro do scroll pinado. */
 const WINDOWS: [number, number][] = [
@@ -37,33 +31,11 @@ function waHref(text: string) {
   return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
 }
 
-function DrawIcon({ icon }: { icon: ServiceIcon }) {
-  return (
-    <svg viewBox="0 0 20 20" className="h-8 w-8 text-orange">
-      <motion.path
-        d={ICON_PATHS[icon]}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-      />
-    </svg>
-  );
-}
-
 function ServiceCardContent({ service }: { service: Service }) {
   return (
-    <div className="chamfer corner-brackets relative flex h-full flex-col justify-between border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-rust sm:p-8">
+    <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between">
-          <DrawIcon icon={service.icon} />
-          <span className="font-mono text-xs text-muted">{service.n}</span>
-        </div>
+        <p className="font-display text-5xl font-extrabold leading-none text-outline opacity-70">{service.n}</p>
 
         <h3 className="mt-5 font-display text-2xl font-extrabold uppercase leading-tight text-text sm:text-3xl">
           {service.title}
@@ -166,22 +138,23 @@ function PinnedServices() {
       <div className="sticky top-24 h-[calc(100vh-120px)] overflow-hidden px-6">
         <div className="mx-auto flex h-full max-w-6xl flex-col justify-center">
           <div className="mb-10">
-            <p className="font-mono text-xs uppercase tracking-widest text-steel">[07] SERVIÇOS</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
             <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text lg:text-5xl">
-              Como eu <span className="text-gradient-orange">posso ajudar</span>
+              Como eu <span className="font-black text-orange">posso ajudar</span>
             </h2>
             <ProgressMarks progress={scrollYProgress} />
           </div>
 
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-3 divide-x divide-line">
             {services.map((service, i) => (
-              <PinnedCard
-                key={service.n}
-                service={service}
-                progress={scrollYProgress}
-                range={WINDOWS[i]}
-                extraY={i === services.length - 1 ? 14 : 0}
-              />
+              <div key={service.n} className={cn("px-6", i === 0 && "pl-0", i === services.length - 1 && "pr-0")}>
+                <PinnedCard
+                  service={service}
+                  progress={scrollYProgress}
+                  range={WINDOWS[i]}
+                  extraY={i === services.length - 1 ? 14 : 0}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -194,15 +167,15 @@ function StackedServices() {
   return (
     <div className="lg:hidden">
       <Reveal>
-        <p className="font-mono text-xs uppercase tracking-widest text-steel">[07] SERVIÇOS</p>
+        <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
         <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] text-text sm:text-5xl">
-          Como eu <span className="text-gradient-orange">posso ajudar</span>
+          Como eu <span className="font-black text-orange">posso ajudar</span>
         </h2>
       </Reveal>
 
-      <div className="mt-10 flex flex-col gap-6">
+      <div className="mt-10 flex flex-col divide-y divide-line">
         {services.map((service, i) => (
-          <Reveal key={service.n} index={i}>
+          <Reveal key={service.n} index={i} className="py-8 first:pt-0 last:pb-0">
             <ServiceCardContent service={service} />
           </Reveal>
         ))}
