@@ -143,40 +143,43 @@ export function ChatDemo() {
               </div>
             </div>
 
-            <div ref={scrollRef} className="flex h-[380px] flex-col gap-2.5 overflow-y-auto bg-bg/60 bg-blueprint p-4">
-              <AnimatePresence initial={false}>
-                {chatConversation.slice(0, visibleCount).map((msg, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 16, scale: 0.9 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    className={cn(
-                      "flex max-w-[85%] flex-col gap-1",
-                      msg.from === "client" ? "items-end self-end" : "items-start self-start"
-                    )}
-                  >
-                    <div
+            <div className="relative h-[380px] overflow-hidden bg-bg/60">
+              <div aria-hidden="true" className="absolute inset-0 bg-blueprint" />
+              <div ref={scrollRef} className="relative flex h-full flex-col gap-2.5 overflow-y-auto p-4">
+                <AnimatePresence initial={false}>
+                  {chatConversation.slice(0, visibleCount).map((msg, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 28 }}
                       className={cn(
-                        "rounded-2xl px-4 py-2.5 text-sm",
-                        msg.from === "client" ? "rounded-br-sm bg-orange text-[#0b0e11]" : "rounded-bl-sm bg-surface-2 text-text"
+                        "flex max-w-[85%] flex-col gap-1",
+                        msg.from === "client" ? "items-end self-end" : "items-start self-start"
                       )}
                     >
-                      {msg.text}
-                    </div>
-                    <div className="flex items-center gap-1 px-1 font-mono text-[10px] text-muted">
-                      {msg.time}
-                      {msg.from === "client" && <Ticks />}
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+                      <div
+                        className={cn(
+                          "rounded-2xl px-4 py-2.5 text-sm",
+                          msg.from === "client" ? "rounded-br-sm bg-orange text-[#0b0e11]" : "rounded-bl-sm bg-surface-2 text-text"
+                        )}
+                      >
+                        {msg.text}
+                      </div>
+                      <div className="flex items-center gap-1 px-1 font-mono text-[10px] text-muted">
+                        {msg.time}
+                        {msg.from === "client" && <Ticks />}
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
 
-              {typing && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="self-start">
-                  <TypingIndicator />
-                </motion.div>
-              )}
+                {typing && (
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="self-start">
+                    <TypingIndicator />
+                  </motion.div>
+                )}
+              </div>
             </div>
           </div>
         </div>

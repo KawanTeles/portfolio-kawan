@@ -51,13 +51,22 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
       {project.image ? (
         <>
           <Image
+            aria-hidden="true"
+            src={project.image}
+            alt=""
+            fill
+            sizes={isCompact ? "(max-width: 1024px) 100vw, 40vw" : "(max-width: 640px) 85vw, 420px"}
+            className="scale-125 object-cover object-top opacity-50 blur-2xl saturate-150"
+          />
+          <div className="absolute inset-0 bg-bg/55" />
+          <Image
             src={project.image}
             alt={`Print do site ${project.title}`}
             fill
             sizes={isCompact ? "(max-width: 1024px) 100vw, 40vw" : "(max-width: 640px) 85vw, 420px"}
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="object-contain object-top p-4 transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-bg/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
         </>
       ) : (
         <div className="absolute inset-0 bg-blueprint opacity-50 transition-transform duration-500 group-hover:scale-110" />

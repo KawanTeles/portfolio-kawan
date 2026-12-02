@@ -4,8 +4,8 @@
  */
 
 export const site = {
-  name: "Kawan Silva",
-  initials: "KS",
+  name: "Kawan Teles",
+  initials: "KT",
   role: "Desenvolvedor Full Stack & Automações com IA",
   roleWords: ["AUTOMAÇÕES", "SISTEMAS", "INTEGRAÇÕES"],
   location: "Arapiraca, AL · Remoto",
