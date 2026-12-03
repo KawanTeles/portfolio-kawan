@@ -9,7 +9,6 @@ import { EASE_FORGE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
-  const [hidden, setHidden] = useState(false);
   const [shrunk, setShrunk] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -17,12 +16,6 @@ export function Navbar() {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setShrunk(latest > 40);
-    const prev = scrollY.getPrevious() ?? 0;
-    if (latest > prev && latest > 160) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
   });
 
   useEffect(() => {
@@ -34,11 +27,7 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden && !menuOpen ? -120 : 0 }}
-        transition={{ duration: 0.35, ease: EASE_FORGE }}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
-      >
+      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
         <nav
           aria-label="Navegação principal"
           className={cn(
@@ -92,7 +81,7 @@ export function Navbar() {
             <span className={cn("h-[2px] w-6 bg-text transition-all", menuOpen && "-translate-y-[7px] -rotate-45")} />
           </button>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {menuOpen && (
@@ -115,7 +104,7 @@ export function Navbar() {
                     <Link
                       href={`#${item.id}`}
                       onClick={() => setMenuOpen(false)}
-                      className="block py-2 font-display text-5xl font-extrabold uppercase tracking-tight text-text hover:text-orange"
+                      className="block py-1.5 font-display text-2xl font-extrabold uppercase tracking-tight text-text hover:text-orange sm:text-3xl"
                     >
                       {item.label}
                     </Link>
