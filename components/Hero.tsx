@@ -101,7 +101,6 @@ export function Hero() {
         className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono text-[10px] uppercase tracking-widest text-muted"
       >
         <div className="flex flex-col items-center gap-2">
-          <span>Role</span>
           <span className="block h-8 w-px bg-gradient-to-b from-orange to-transparent" />
         </div>
       </motion.div>

@@ -44,7 +44,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
       className={cn(
         "relative w-full overflow-hidden bg-gradient-to-br",
         !project.image && "saturate-[0.75]",
-        isCompact ? "aspect-[4/3] shrink-0 lg:aspect-auto lg:h-full lg:w-2/5" : "aspect-[4/3]",
+        isCompact ? "aspect-[4/3] shrink-0 self-stretch lg:aspect-auto lg:w-2/5" : "aspect-[4/3]",
         project.gradient
       )}
     >
