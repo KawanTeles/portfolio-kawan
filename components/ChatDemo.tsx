@@ -2,17 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { chatConversation, site, toastEvents } from "@/data/site";
+import { chatConversation, site, toastEvents, type ChatMessage } from "@/data/site";
 import { fireToast } from "@/lib/toastBus";
+import { setChatPlaying } from "@/lib/chatPlaybackBus";
 import { Reveal } from "./ui/Reveal";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** Timings da conversa — ajuste aqui para mudar o ritmo do chat. */
-const TYPING_MS = 450; // duração do indicador "digitando..." antes de uma mensagem do bot
-const GAP_MS = 650; // intervalo entre uma mensagem e a próxima
-const CLIENT_MS = 350; // tempo até uma mensagem do cliente aparecer
-const LOOP_PAUSE_MS = 2500; // pausa no fim da conversa antes de reiniciar
+const TYPING_MS = 450; // quanto tempo o indicador "digitando..." fica visível antes de uma resposta do bot
+const GAP_MS = 650; // intervalo total entre uma mensagem e a próxima (inclui o "digitando" quando for o bot)
+const CLIENT_MS = 350; // atraso até a primeira mensagem aparecer, a partir do instante em que o chat fica visível
+
+const STEPS = ["Pergunta", "Resposta", "Agendamento", "Confirmação"];
 
 function TypingIndicator() {
   return (
@@ -37,81 +39,165 @@ function Ticks() {
   );
 }
 
+/** Linha "01 PERGUNTA / 02 RESPOSTA / ..." acima do chat. O passo atual acompanha a última mensagem revelada. */
+function StepTracker({ current }: { current: number }) {
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+      {STEPS.map((label, i) => {
+        const n = i + 1;
+        const isActive = n === current;
+        const isDone = n < current;
+        return (
+          <span key={label} className="flex items-center gap-2">
+            {i > 0 && <span className="text-muted/30">/</span>}
+            <span className={cn(isActive ? "text-orange" : isDone ? "text-muted" : "text-muted/35")}>
+              {String(n).padStart(2, "0")} {label}
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+function ChatBubble({ msg, isFinal }: { msg: ChatMessage; isFinal: boolean }) {
+  const [entered, setEntered] = useState(false);
+
+  return (
+    <motion.div
+      data-role="bubble"
+      initial={{ opacity: 0, y: 16, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      onAnimationComplete={() => setEntered(true)}
+      transition={{ type: "spring", stiffness: 420, damping: 28 }}
+      style={entered ? undefined : { willChange: "transform, opacity" }}
+      className={cn(
+        "flex max-w-[85%] flex-col gap-1",
+        msg.from === "client" ? "items-end self-end" : "items-start self-start"
+      )}
+    >
+      <div
+        className={cn(
+          "rounded-2xl px-4 py-2.5 text-sm",
+          msg.from === "client" ? "rounded-br-sm bg-orange text-[#0b0e11]" : "rounded-bl-sm bg-surface-2 text-text",
+          isFinal && "border border-orange"
+        )}
+      >
+        {msg.text}
+      </div>
+
+      {isFinal && (
+        <span className="px-1 font-mono text-[11px] font-bold uppercase tracking-wide text-[#39d98a]">✓ Agendado</span>
+      )}
+
+      <div className="flex items-center gap-1 px-1 font-mono text-[10px] text-muted">
+        {msg.time}
+        {msg.from === "client" && <Ticks />}
+      </div>
+    </motion.div>
+  );
+}
+
 export function ChatDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { amount: 0.3 });
+  const inView = useInView(ref, { amount: 0.2 });
   const reducedMotion = usePrefersReducedMotion();
   const [visibleCount, setVisibleCount] = useState(0);
   const [typing, setTyping] = useState(false);
+  const [done, setDone] = useState(false);
+  const [replayTick, setReplayTick] = useState(0);
+  const visibleCountRef = useRef(0);
   const firedRef = useRef(false);
 
   useEffect(() => {
-    if (visibleCount === chatConversation.length && !firedRef.current) {
-      firedRef.current = true;
-      fireToast(toastEvents[1]);
-    }
-    if (visibleCount === 0) firedRef.current = false;
+    visibleCountRef.current = visibleCount;
   }, [visibleCount]);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    if (visibleCount === chatConversation.length) {
+      setDone(true);
+      if (!firedRef.current) {
+        firedRef.current = true;
+        fireToast(toastEvents[1]);
+      }
     }
+  }, [visibleCount]);
+
+  // Rolagem interna do chat (nunca a página inteira) a cada nova mensagem/indicador de digitação.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const raf = requestAnimationFrame(() => {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [visibleCount, typing]);
 
+  /**
+   * Motor da conversa: setTimeout encadeado (sem delays acumulados em animate).
+   * Pausa (limpa os timers) sempre que o chat sai de vista e retoma do ponto em
+   * que parou ao voltar — não reinicia do zero sozinho, e nunca faz loop
+   * infinito: ao concluir, `done` trava o efeito e só o botão "Ver de novo" reinicia.
+   */
   useEffect(() => {
-    if (!inView) {
-      setVisibleCount(0);
-      setTyping(false);
-      return;
-    }
+    if (!inView || done) return;
 
     if (reducedMotion) {
       setVisibleCount(chatConversation.length);
       return;
     }
 
+    setChatPlaying(true);
     let cancelled = false;
     const timeouts: ReturnType<typeof setTimeout>[] = [];
 
     function playFrom(index: number) {
-      if (cancelled) return;
+      if (cancelled || index >= chatConversation.length) return;
+      const message = chatConversation[index];
+      const isBot = message.from === "bot";
+      const wait = index === 0 ? CLIENT_MS : GAP_MS;
 
-      if (index >= chatConversation.length) {
+      function reveal() {
+        if (cancelled) return;
+        setTyping(false);
+        setVisibleCount(index + 1);
+        playFrom(index + 1);
+      }
+
+      if (index > 0 && isBot) {
+        const preTypingWait = Math.max(0, wait - TYPING_MS);
         timeouts.push(
           setTimeout(() => {
             if (cancelled) return;
-            setVisibleCount(0);
-            timeouts.push(setTimeout(() => playFrom(0), GAP_MS));
-          }, LOOP_PAUSE_MS)
+            setTyping(true);
+            timeouts.push(setTimeout(reveal, TYPING_MS));
+          }, preTypingWait)
         );
-        return;
+      } else {
+        timeouts.push(setTimeout(reveal, wait));
       }
-
-      const message = chatConversation[index];
-      const isBot = message.from === "bot";
-      const revealDelay = isBot ? TYPING_MS : CLIENT_MS;
-
-      if (isBot) setTyping(true);
-
-      timeouts.push(
-        setTimeout(() => {
-          if (cancelled) return;
-          setTyping(false);
-          setVisibleCount(index + 1);
-          timeouts.push(setTimeout(() => playFrom(index + 1), GAP_MS));
-        }, revealDelay)
-      );
     }
 
-    playFrom(0);
+    playFrom(visibleCountRef.current);
 
     return () => {
       cancelled = true;
       timeouts.forEach(clearTimeout);
+      setTyping(false);
+      setChatPlaying(false);
     };
-  }, [inView, reducedMotion]);
+  }, [inView, reducedMotion, done, replayTick]);
+
+  function handleReplay() {
+    firedRef.current = false;
+    visibleCountRef.current = 0;
+    setVisibleCount(0);
+    setDone(false);
+    setReplayTick((t) => t + 1);
+  }
+
+  const currentStep = visibleCount > 0 ? chatConversation[visibleCount - 1].step : 0;
 
   return (
     <section id="atendimento" className="relative py-24 sm:py-32">
@@ -131,7 +217,9 @@ export function ChatDemo() {
           </Reveal>
         </div>
 
-        <div ref={ref} className="mx-auto w-full max-w-sm">
+        <div ref={ref} data-chat-root className="mx-auto w-full max-w-sm">
+          <StepTracker current={currentStep} />
+
           <div className="overflow-hidden rounded-2xl border border-line bg-surface">
             <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-4 py-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-orange to-amber font-mono text-xs font-bold text-[#0b0e11]">
@@ -143,45 +231,42 @@ export function ChatDemo() {
               </div>
             </div>
 
-            <div className="relative h-[380px] overflow-hidden bg-bg/60">
+            <div className="relative h-[420px] overflow-hidden bg-bg/60">
               <div aria-hidden="true" className="absolute inset-0 bg-blueprint" />
-              <div ref={scrollRef} className="relative flex h-full flex-col gap-2.5 overflow-y-auto p-4">
+              <div
+                ref={scrollRef}
+                data-chat-messages
+                className="relative flex h-full flex-col gap-2.5 overflow-y-auto overscroll-contain p-4"
+              >
                 <AnimatePresence initial={false}>
                   {chatConversation.slice(0, visibleCount).map((msg, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 16, scale: 0.9 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                      className={cn(
-                        "flex max-w-[85%] flex-col gap-1",
-                        msg.from === "client" ? "items-end self-end" : "items-start self-start"
-                      )}
-                    >
-                      <div
-                        className={cn(
-                          "rounded-2xl px-4 py-2.5 text-sm",
-                          msg.from === "client" ? "rounded-br-sm bg-orange text-[#0b0e11]" : "rounded-bl-sm bg-surface-2 text-text"
-                        )}
-                      >
-                        {msg.text}
-                      </div>
-                      <div className="flex items-center gap-1 px-1 font-mono text-[10px] text-muted">
-                        {msg.time}
-                        {msg.from === "client" && <Ticks />}
-                      </div>
-                    </motion.div>
+                    <ChatBubble key={i} msg={msg} isFinal={msg.step === 4} />
                   ))}
                 </AnimatePresence>
 
                 {typing && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="self-start">
+                  <motion.div
+                    data-role="typing"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="self-start"
+                  >
                     <TypingIndicator />
                   </motion.div>
                 )}
               </div>
             </div>
           </div>
+
+          {done && (
+            <button
+              type="button"
+              onClick={handleReplay}
+              className="mt-4 font-mono text-xs uppercase tracking-wider text-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-orange"
+            >
+              Ver de novo
+            </button>
+          )}
         </div>
       </div>
     </section>

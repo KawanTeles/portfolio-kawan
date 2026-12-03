@@ -240,15 +240,17 @@ export type ChatMessage = {
   from: "client" | "bot";
   text: string;
   time: string;
+  /** Passo do funil que essa mensagem representa: 1 pergunta, 2 resposta, 3 agendamento, 4 confirmação. */
+  step: 1 | 2 | 3 | 4;
 };
 
 export const chatConversation: ChatMessage[] = [
-  { from: "client", text: "Oi! Qual o valor do plano completo?", time: "09:14" },
-  { from: "bot", text: "Olá! 👋 O plano completo sai por R$ 297/mês e inclui todas as funções premium.", time: "09:14" },
-  { from: "client", text: "Perfeito, consigo agendar uma demonstração?", time: "09:15" },
-  { from: "bot", text: "Consigo sim! Tenho horário livre quinta às 15h ou sexta às 10h. Qual prefere?", time: "09:15" },
-  { from: "client", text: "Quinta às 15h está ótimo.", time: "09:16" },
-  { from: "bot", text: "Agendado! ✅ Você vai receber a confirmação por aqui 10 minutos antes.", time: "09:16" },
+  { from: "client", text: "Oi! Qual o valor do plano completo?", time: "09:14", step: 1 },
+  { from: "bot", text: "Olá! 👋 O plano completo sai por R$ 297/mês e inclui todas as funções premium.", time: "09:14", step: 2 },
+  { from: "client", text: "Perfeito, consigo agendar uma demonstração?", time: "09:15", step: 2 },
+  { from: "bot", text: "Consigo sim! Tenho horário livre quinta às 15h ou sexta às 10h. Qual prefere?", time: "09:15", step: 3 },
+  { from: "client", text: "Quinta às 15h está ótimo.", time: "09:16", step: 3 },
+  { from: "bot", text: "Agendado! Demonstração confirmada para quinta-feira às 15h.", time: "09:16", step: 4 },
 ];
 
 export const toastEvents = [

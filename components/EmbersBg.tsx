@@ -2,6 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/lib/motion";
+import { CHAT_PLAYING_EVENT, type ChatPlayingPayload } from "@/lib/chatPlaybackBus";
+
+const MOBILE_FPS_FLOOR = 45;
 
 type Ember = {
   x: number;
@@ -52,6 +55,9 @@ export function EmbersBg() {
     let nodes: Node[] = [];
     let rafId = 0;
     let running = true;
+    let chatPlaying = false;
+    let lastFrameTs = 0;
+    let fpsSamples: number[] = [];
 
     function resize() {
       width = window.innerWidth;
@@ -89,7 +95,7 @@ export function EmbersBg() {
     }
 
     function init() {
-      const emberCount = isMobile() ? 20 : 60;
+      const emberCount = isMobile() ? 15 : 60;
       const nodeCount = isMobile() ? 10 : 25;
       embers = Array.from({ length: emberCount }, () => {
         const e = makeEmber();
@@ -108,7 +114,7 @@ export function EmbersBg() {
         ctx!.fillStyle = `rgba(${STEEL[0]},${STEEL[1]},${STEEL[2]},0.5)`;
         ctx!.fill();
       });
-      if (!isCoarsePointer) {
+      if (!isMobile()) {
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             const dx = nodes[i].x - nodes[j].x;
@@ -127,8 +133,26 @@ export function EmbersBg() {
       }
     }
 
-    function step() {
+    function step(now: number) {
       if (!running) return;
+
+      if (lastFrameTs) {
+        const delta = now - lastFrameTs;
+        if (delta > 0) {
+          fpsSamples.push(1000 / delta);
+          if (fpsSamples.length > 30) fpsSamples.shift();
+        }
+      }
+      lastFrameTs = now;
+
+      if (chatPlaying && isMobile() && fpsSamples.length >= 15) {
+        const avgFps = fpsSamples.reduce((a, b) => a + b, 0) / fpsSamples.length;
+        if (avgFps < MOBILE_FPS_FLOOR) {
+          rafId = 0; // "pausado"; retomado pelo listener de chat:playing quando a conversa terminar
+          return;
+        }
+      }
+
       ctx!.clearRect(0, 0, width, height);
 
       const mouse = mouseRef.current;
@@ -141,7 +165,7 @@ export function EmbersBg() {
         if (n.y < 0 || n.y > height) n.vy *= -1;
       });
 
-      if (!isCoarsePointer) {
+      if (!isMobile()) {
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             const dx = nodes[i].x - nodes[j].x;
@@ -236,6 +260,14 @@ export function EmbersBg() {
         cancelAnimationFrame(rafId);
       } else if (!reducedMotion) {
         running = true;
+        if (rafId === 0) rafId = requestAnimationFrame(step);
+      }
+    }
+
+    function handleChatPlaying(e: Event) {
+      chatPlaying = (e as CustomEvent<ChatPlayingPayload>).detail.playing;
+      if (!chatPlaying && running && rafId === 0 && !reducedMotion) {
+        fpsSamples = [];
         rafId = requestAnimationFrame(step);
       }
     }
@@ -243,6 +275,7 @@ export function EmbersBg() {
     window.addEventListener("resize", handleResize);
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener(CHAT_PLAYING_EVENT, handleChatPlaying);
 
     return () => {
       running = false;
@@ -250,6 +283,7 @@ export function EmbersBg() {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener(CHAT_PLAYING_EVENT, handleChatPlaying);
     };
   }, [reducedMotion]);
 
