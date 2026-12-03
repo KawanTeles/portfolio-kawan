@@ -37,6 +37,16 @@ export const nav = [
   { id: "contato", label: "Contato" },
 ];
 
+/**
+ * Seções que existem na página mas não têm link próprio no menu (ex.: AboutManifesto,
+ * BeforeAfter). Mapeiam para o link mais próximo, assim o indicador de seção ativa
+ * não fica "preso" no link anterior enquanto o usuário rola por elas.
+ */
+export const sectionAliases: Record<string, string> = {
+  "sobre-mim": "quem-sou-eu",
+  transformacao: "servicos",
+};
+
 /** Seção "Quem sou eu": card de apresentação com foto. */
 export const aboutIntro = {
   paragraph:

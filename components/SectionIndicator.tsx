@@ -1,14 +1,16 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { nav } from "@/data/site";
+import { nav, sectionAliases } from "@/data/site";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 
 /** Indicador vertical de seções no desktop: bolinhas numeradas, a ativa cresce e mostra o nome. */
 export function SectionIndicator() {
-  const activeId = useActiveSection(nav.map((n) => n.id));
+  const navIds = useMemo(() => nav.map((n) => n.id), []);
+  const [activeId, selectSection] = useActiveSection(navIds, sectionAliases);
 
   return (
     <div className="fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 xl:flex">
@@ -18,6 +20,7 @@ export function SectionIndicator() {
           <Link
             key={item.id}
             href={`#${item.id}`}
+            onClick={() => selectSection(item.id)}
             className="group flex items-center gap-3"
             aria-label={item.label}
             aria-current={isActive ? "true" : undefined}
