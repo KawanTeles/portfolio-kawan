@@ -135,8 +135,8 @@ function PinnedServices() {
 
   return (
     <div ref={wrapperRef} className="relative hidden lg:block" style={{ height: "300vh" }}>
-      <div className="sticky top-24 h-[calc(100svh-120px)] overflow-hidden px-6">
-        <div className="mx-auto flex h-full max-w-6xl flex-col justify-center">
+      <div className="sticky top-24 min-h-[calc(100svh-120px)] px-6">
+        <div className="mx-auto flex min-h-[calc(100svh-120px)] max-w-6xl flex-col justify-center">
           <div className="mb-10">
             <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
             <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
@@ -173,9 +173,9 @@ function StackedServices() {
         </h2>
       </Reveal>
 
-      <div className="mt-10 flex flex-col divide-y divide-line">
+      <div className="mt-10 flex flex-col gap-6 divide-y divide-line pb-8">
         {services.map((service, i) => (
-          <Reveal key={service.n} index={i} className="py-8 first:pt-0 last:pb-0">
+          <Reveal key={service.n} index={i} className="pt-8 first:pt-0">
             <ServiceCardContent service={service} />
           </Reveal>
         ))}

@@ -11,8 +11,8 @@ type ProjectCardProps = {
   project: Project;
   index: number;
   className?: string;
-  /** "compact": imagem ao lado do texto, altura travada — usado na pilha "pastas" (sticky) do desktop,
-   * onde o card precisa caber inteiro na janela visível enquanto está grudado no topo. */
+  /** "compact": imagem ao lado do texto, usado na pilha "pastas" (sticky) do desktop.
+   * Altura mínima (nunca fixa): se o conteúdo for maior que a tela, o card cresce e o pin se desfaz no fluxo normal. */
   variant?: "default" | "compact";
 };
 
@@ -81,7 +81,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
   );
 
   const contentBlock = (
-    <div className={cn("flex flex-1 flex-col overflow-y-auto", isCompact ? "justify-center p-6 sm:p-8 lg:p-10" : "p-6")}>
+    <div className={cn("flex flex-1 flex-col", isCompact ? "justify-center p-6 sm:p-8 lg:p-10" : "p-6")}>
       <h3 className={cn("font-display font-extrabold uppercase leading-tight text-text", isCompact ? "text-xl sm:text-2xl" : "text-2xl")}>
         {project.title}
       </h3>
@@ -89,7 +89,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
 
       <div className={cn("flex flex-col gap-3 border-t border-line pt-4", isCompact ? "mt-4" : "mt-5")}>
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-rust">Desafio</p>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-orange">Desafio</p>
           <p className="mt-1 font-body text-sm text-muted">{project.challenge}</p>
         </div>
         <div>
@@ -108,7 +108,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
         </div>
       )}
 
-      {project.url && (
+      {project.url && project.url !== "#" && (
         <Link
           href={project.url}
           target="_blank"
@@ -131,7 +131,7 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
       data-cursor-hover
       className={cn(
         "group relative overflow-hidden rounded-2xl border border-line bg-surface",
-        isCompact ? "flex flex-col lg:h-[66svh] lg:flex-row" : "flex flex-col",
+        isCompact ? "flex flex-col lg:min-h-[66svh] lg:flex-row" : "flex flex-col",
         className
       )}
     >

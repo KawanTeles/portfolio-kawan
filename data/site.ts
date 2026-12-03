@@ -67,19 +67,16 @@ export type Project = {
   url?: string;
 };
 
-/**
- * Projetos reais. `challenge`/`delivery`/`tags` estão com texto provisório —
- * troque assim que você mandar a descrição de cada um.
- */
+/** Projetos reais. */
 export const projects: Project[] = [
   {
     slug: "espaco-zoe",
     title: "Espaço Zoe",
     category: "Clínica",
     description: "Site institucional para clínica de atendimento terapêutico multidisciplinar.",
-    challenge: "Descrição completa em breve.",
-    delivery: "Descrição completa em breve.",
-    tags: [],
+    challenge: "A clínica atende várias especialidades, mas as famílias não tinham onde conhecer os profissionais e os atendimentos antes de marcar consulta. O agendamento dependia só de contato direto, sem um canal organizado.",
+    delivery: "Entreguei o site da clínica com especialidades, profissionais e agendamento online integrado ao WhatsApp. A equipe também ganhou um painel interno para organizar agenda, pacientes e financeiro.",
+    tags: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "Supabase"],
     gradient: "from-[#1a2a24] via-[#1a2028] to-[#0b0e11]",
     image: "/images/projects/espacozoe.png",
     url: "https://espacozoeoficial.com.br/",
@@ -89,9 +86,9 @@ export const projects: Project[] = [
     title: "Loja KVT",
     category: "E-commerce",
     description: "Loja virtual de produtos personalizados em impressão 3D: chaveiros, miniaturas e brindes.",
-    challenge: "Descrição completa em breve.",
-    delivery: "Descrição completa em breve.",
-    tags: [],
+    challenge: "Eu queria vender meus produtos de impressão 3D sem depender só de rede social. Faltava um lugar com catálogo organizado por categoria para o cliente montar o pedido sozinho.",
+    delivery: "Criei uma loja com catálogo por categoria e carrinho de compras. O cliente monta o pedido no carrinho e finaliza direto comigo pelo WhatsApp.",
+    tags: ["HTML", "CSS", "JavaScript"],
     gradient: "from-[#1c1030] via-[#1a2028] to-[#0b0e11]",
     image: "/images/projects/lojakvt.png",
     url: "https://lojaoficialkvt.netlify.app/",
@@ -101,9 +98,9 @@ export const projects: Project[] = [
     title: "Focus",
     category: "Aplicativo",
     description: "Aplicativo web para organizar rotina, hábitos e acompanhar evolução pessoal.",
-    challenge: "Descrição completa em breve.",
-    delivery: "Descrição completa em breve.",
-    tags: [],
+    challenge: "Eu vivia perdendo o fio da minha rotina entre estudo, trabalho e saúde, sem saber o que realmente estava cumprindo. Anotar tudo em agenda ou papel não dava uma visão real da semana.",
+    delivery: "Construí um aplicativo onde organizo minhas tarefas fixas por categoria, dia da semana e horário. Ele registra o que eu cumpro e gera relatórios da minha evolução.",
+    tags: ["React", "TypeScript", "TanStack Start", "Tailwind CSS", "PWA"],
     gradient: "from-[#201a30] via-[#1a2028] to-[#0b0e11]",
     image: "/images/projects/cronograma.png",
     url: "https://meu-cronograma-five.vercel.app/login",
