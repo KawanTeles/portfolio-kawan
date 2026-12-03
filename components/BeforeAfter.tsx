@@ -30,7 +30,7 @@ export function BeforeAfter() {
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-0">
           <div className="md:pr-12">
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-rust">Antes</p>
             <ul className="divide-y divide-line">

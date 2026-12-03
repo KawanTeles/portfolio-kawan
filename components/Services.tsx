@@ -145,7 +145,7 @@ function PinnedServices() {
             <ProgressMarks progress={scrollYProgress} />
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-line">
+          <div className="grid grid-cols-3">
             {services.map((service, i) => (
               <div key={service.n} className={cn("px-6", i === 0 && "pl-0", i === services.length - 1 && "pr-0")}>
                 <PinnedCard
