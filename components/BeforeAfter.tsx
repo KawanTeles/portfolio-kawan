@@ -2,6 +2,7 @@
 
 import { beforeAfter } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 
 function CrossIcon() {
   return (
@@ -24,7 +25,7 @@ export function BeforeAfter() {
     <section id="transformacao" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-6">
         <Reveal className="mb-14 text-center">
-          <p className="font-mono text-xs uppercase tracking-widest text-steel">[07] TRANSFORMAÇÃO</p>
+          <Eyebrow className="justify-center">TRANSFORMAÇÃO</Eyebrow>
           <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
             Antes <span className="text-outline">×</span> <span className="font-black text-orange">Depois</span>
           </h2>

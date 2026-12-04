@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { faq } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 import { EASE_FORGE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +37,7 @@ function FaqRow({ question, answer, index }: { question: string; answer: string;
             transition={{ duration: 0.35, ease: EASE_FORGE }}
             className={cn("overflow-hidden")}
           >
-            <p className="border-l-2 border-orange py-1 pb-5 pl-4 font-body text-sm text-muted sm:text-base">{answer}</p>
+            <p className="pb-5 pt-1 font-body text-sm text-muted sm:text-base">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -49,7 +50,7 @@ export function FAQ() {
     <section id="faq" className="relative overflow-hidden py-28 sm:py-36">
       <div className="relative z-10 mx-auto max-w-3xl px-6">
         <Reveal className="mb-14">
-          <p className="font-mono text-xs uppercase tracking-widest text-steel">[09] FAQ</p>
+          <Eyebrow>FAQ</Eyebrow>
           <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
             Perguntas <span className="font-black text-orange">frequentes</span>
           </h2>

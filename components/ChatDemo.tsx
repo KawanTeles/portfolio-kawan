@@ -6,6 +6,7 @@ import { chatConversation, site, toastEvents, type ChatMessage } from "@/data/si
 import { fireToast } from "@/lib/toastBus";
 import { setChatPlaying } from "@/lib/chatPlaybackBus";
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,7 @@ function Ticks() {
   );
 }
 
-/** Linha "01 PERGUNTA / 02 RESPOSTA / ..." acima do chat. O passo atual acompanha a última mensagem revelada. */
+/** Linha "PERGUNTA / RESPOSTA / ..." acima do chat. O passo atual acompanha a última mensagem revelada. */
 function StepTracker({ current }: { current: number }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
@@ -50,9 +51,7 @@ function StepTracker({ current }: { current: number }) {
         return (
           <span key={label} className="flex items-center gap-2">
             {i > 0 && <span className="text-muted/30">/</span>}
-            <span className={cn(isActive ? "text-orange" : isDone ? "text-muted" : "text-muted/35")}>
-              {String(n).padStart(2, "0")} {label}
-            </span>
+            <span className={cn(isActive ? "text-orange" : isDone ? "text-muted" : "text-muted/35")}>{label}</span>
           </span>
         );
       })}
@@ -203,7 +202,7 @@ export function ChatDemo() {
     <section id="atendimento" className="relative py-24 sm:py-32">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-steel">[06] AUTOMAÇÃO</p>
+          <Eyebrow>AUTOMAÇÃO</Eyebrow>
           <Reveal>
             <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
               Atendimento <span className="font-black text-orange">automático</span> com IA
@@ -211,8 +210,8 @@ export function ChatDemo() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-5 text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
-              Um agente de IA conectado ao WhatsApp qualifica leads, responde dúvidas e agenda compromissos — 24 horas
-              por dia, sem depender de alguém online para responder.
+              Um agente de IA no WhatsApp qualifica quem chama, responde dúvidas e marca horário. Funciona 24 horas,
+              mesmo se ninguém estiver online.
             </p>
           </Reveal>
         </div>

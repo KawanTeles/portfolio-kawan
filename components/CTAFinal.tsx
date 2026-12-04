@@ -1,6 +1,7 @@
 "use client";
 
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 import { MagneticButton } from "./MagneticButton";
 import { site } from "@/data/site";
 
@@ -10,18 +11,14 @@ export function CTAFinal() {
   return (
     <section id="contato" className="relative overflow-hidden py-28 sm:py-40">
       <div aria-hidden="true" className="absolute inset-0 bg-blueprint" />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange/20 blur-[120px]"
-      />
 
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-steel">[10] VAMOS CONSTRUIR</p>
+          <Eyebrow>CONTATO</Eyebrow>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="mt-5 font-display text-[clamp(2.25rem,9vw,4.5rem)] font-extrabold uppercase leading-[0.95] text-text">
-            Pronto para <span className="font-black text-outline">automatizar</span> seu negócio?
+            Vamos conversar sobre o seu <span className="font-black text-outline">projeto</span>
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
@@ -32,7 +29,7 @@ export function CTAFinal() {
         </Reveal>
 
         <div className="mt-10">
-          <MagneticButton href={href}>Falar no WhatsApp</MagneticButton>
+          <MagneticButton href={href}>Me chama no WhatsApp</MagneticButton>
         </div>
 
         <Reveal delay={0.3} className="mt-6">

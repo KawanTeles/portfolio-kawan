@@ -184,9 +184,8 @@ export function Navbar() {
                       <Link
                         href={`#${item.id}`}
                         onClick={() => handleNavClick(item.id)}
-                        className="flex min-h-[48px] items-baseline gap-3 py-4 text-left"
+                        className="flex min-h-[48px] items-center py-4 text-left"
                       >
-                        <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
                         <span
                           className={cn(
                             "font-display text-[40px] font-extrabold uppercase leading-none tracking-tight sm:text-[48px]",

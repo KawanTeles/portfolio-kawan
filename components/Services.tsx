@@ -5,6 +5,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import Link from "next/link";
 import { services, site, type Service } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -35,20 +36,18 @@ function ServiceCardContent({ service }: { service: Service }) {
   return (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <p className="font-display text-5xl font-extrabold leading-none text-outline opacity-70">{service.n}</p>
-
-        <h3 className="mt-5 font-display text-2xl font-extrabold uppercase leading-tight text-text sm:text-3xl">
+        <h3 className="font-display text-2xl font-extrabold uppercase leading-tight text-text sm:text-3xl">
           {service.title}
         </h3>
 
-        <p className="mt-4 border-l-2 border-rust pl-3 font-body text-sm text-muted">{service.pain}</p>
+        <p className="mt-4 font-body text-sm text-muted">{service.pain}</p>
 
         <p className="mt-4 font-body text-sm text-text sm:text-base">{service.solution}</p>
 
         <ul className="mt-5 flex flex-col gap-1.5">
           {service.deliverables.map((d) => (
             <li key={d} className="flex gap-2 font-mono text-xs text-muted">
-              <span className="text-rust">—</span>
+              <span className="text-steel">•</span>
               {d}
             </li>
           ))}
@@ -113,17 +112,15 @@ function ProgressMarks({ progress }: { progress: MotionValue<number> }) {
   });
 
   return (
-    <div className="mt-8 flex items-center gap-5">
+    <div className="mt-8 flex items-center gap-3">
       {services.map((s, i) => (
         <span
-          key={s.n}
+          key={s.title}
           className={cn(
-            "font-mono text-xs tracking-wider transition-colors duration-300",
-            active === i ? "text-orange" : "text-muted/50"
+            "block rounded-full transition-all duration-300",
+            active === i ? "h-2.5 w-2.5 bg-orange" : "h-1.5 w-1.5 bg-muted/50"
           )}
-        >
-          {s.n}
-        </span>
+        />
       ))}
     </div>
   );
@@ -138,7 +135,7 @@ function PinnedServices() {
       <div className="sticky top-24 min-h-[calc(100svh-120px)] px-6">
         <div className="mx-auto flex min-h-[calc(100svh-120px)] max-w-6xl flex-col justify-center">
           <div className="mb-10">
-            <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
+            <Eyebrow>SERVIÇOS</Eyebrow>
             <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
               Como eu <span className="font-black text-orange">posso ajudar</span>
             </h2>
@@ -147,7 +144,7 @@ function PinnedServices() {
 
           <div className="grid grid-cols-3">
             {services.map((service, i) => (
-              <div key={service.n} className={cn("px-6", i === 0 && "pl-0", i === services.length - 1 && "pr-0")}>
+              <div key={service.title} className={cn("px-6", i === 0 && "pl-0", i === services.length - 1 && "pr-0")}>
                 <PinnedCard
                   service={service}
                   progress={scrollYProgress}
@@ -167,7 +164,7 @@ function StackedServices() {
   return (
     <div className="lg:hidden">
       <Reveal>
-        <p className="font-mono text-xs uppercase tracking-widest text-steel">[08] SERVIÇOS</p>
+        <Eyebrow>SERVIÇOS</Eyebrow>
         <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
           Como eu <span className="font-black text-orange">posso ajudar</span>
         </h2>
@@ -175,7 +172,7 @@ function StackedServices() {
 
       <div className="mt-10 flex flex-col gap-6 divide-y divide-line pb-8">
         {services.map((service, i) => (
-          <Reveal key={service.n} index={i} className="pt-8 first:pt-0">
+          <Reveal key={service.title} index={i} className="pt-8 first:pt-0">
             <ServiceCardContent service={service} />
           </Reveal>
         ))}

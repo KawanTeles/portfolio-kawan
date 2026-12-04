@@ -35,10 +35,6 @@ const config: Config = {
           "0%, 50%": { opacity: "1" },
           "51%, 100%": { opacity: "0" },
         },
-        pulseRing: {
-          "0%": { transform: "scale(0.9)", opacity: "0.8" },
-          "100%": { transform: "scale(1.9)", opacity: "0" },
-        },
         dot: {
           "0%, 100%": { transform: "translateY(0)", opacity: "0.4" },
           "50%": { transform: "translateY(-3px)", opacity: "1" },
@@ -46,7 +42,6 @@ const config: Config = {
       },
       animation: {
         blink: "blink 1s step-end infinite",
-        "pulse-ring": "pulseRing 1.8s cubic-bezier(0.4,0,0.6,1) infinite",
         dot: "dot 1.2s ease-in-out infinite",
       },
       transitionTimingFunction: {

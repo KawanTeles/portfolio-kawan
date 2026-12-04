@@ -9,23 +9,18 @@ import { Services } from "@/components/Services";
 import { FAQ } from "@/components/FAQ";
 import { CTAFinal } from "@/components/CTAFinal";
 import { Footer } from "@/components/Footer";
-import { Divider } from "@/components/ui/Divider";
 
 export default function Home() {
   return (
     <main id="conteudo-principal" className="relative z-10">
       <Hero />
-      <Divider />
       <WhoAmI />
       <AboutManifesto />
       <HowItWorks />
-      <Divider />
       <Projects />
       <ChatDemo />
-      <Divider />
       <BeforeAfter />
       <Services />
-      <Divider />
       <FAQ />
       <CTAFinal />
       <Footer />

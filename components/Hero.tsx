@@ -41,7 +41,7 @@ export function Hero() {
 
       <motion.div style={{ scale: titleScale, y: titleY, opacity: contentOpacity }} className="relative z-10 flex flex-col items-center text-center">
         <p className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-steel sm:text-sm">
-          <Typewriter text="[01] DISPONÍVEL PARA NOVOS PROJETOS" speed={28} />
+          <Typewriter text="DISPONÍVEL PARA NOVOS PROJETOS" speed={28} />
         </p>
 
         <h1 className="max-w-5xl font-display text-[clamp(2.75rem,13vw,7rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-text">
@@ -85,7 +85,8 @@ export function Hero() {
 
         <Reveal delay={0.5}>
           <p className="mx-auto mt-6 max-w-xl text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
-            Construo sistemas, automações e produtos digitais robustos — da arquitetura ao deploy — para negócios que precisam escalar sem aumentar o time.
+            Construo sites, sistemas e automações pra negócio que precisa crescer sem aumentar o time. Toco cada
+            projeto sozinho, sem depender de equipe grande.
           </p>
         </Reveal>
 
@@ -93,16 +94,6 @@ export function Hero() {
           <Button href="#projetos" variant="primary">Ver projetos</Button>
           <Button href="#contato" variant="secondary">Falar comigo</Button>
         </Reveal>
-      </motion.div>
-
-      <motion.div
-        animate={reducedMotion ? {} : { y: [0, 8, 0] }}
-        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 font-mono text-[10px] uppercase tracking-widest text-muted"
-      >
-        <div className="flex flex-col items-center gap-2">
-          <span className="block h-8 w-px bg-gradient-to-b from-orange to-transparent" />
-        </div>
       </motion.div>
     </section>
   );

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: seo.title,
-    template: `%s — ${site.name}`,
+    template: `%s · ${site.name}`,
   },
   description: seo.description,
   keywords: ["desenvolvedor full stack", "automação com IA", "Next.js", "chatbot WhatsApp", "automação de processos"],

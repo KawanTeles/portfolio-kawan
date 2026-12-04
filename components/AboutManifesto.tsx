@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { aboutManifesto } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 import { usePrefersReducedMotion } from "@/lib/motion";
 
 function ManifestoWord({ word, index, total, progress }: { word: string; index: number; total: number; progress: MotionValue<number> }) {
@@ -27,8 +28,8 @@ export function AboutManifesto() {
   return (
     <section id="sobre-mim" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-4xl px-6">
-        <Reveal as="span" className="mb-6 block font-mono text-xs uppercase tracking-widest text-steel">
-          [03] SOBRE MIM
+        <Reveal as="span" className="mb-6 block">
+          <Eyebrow>SOBRE MIM</Eyebrow>
         </Reveal>
 
         <Reveal>

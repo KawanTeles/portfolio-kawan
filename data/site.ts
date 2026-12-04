@@ -50,17 +50,17 @@ export const sectionAliases: Record<string, string> = {
 /** Seção "Quem sou eu": card de apresentação com foto. */
 export const aboutIntro = {
   paragraph:
-    "Sou desenvolvedor full stack e toco cada projeto sozinho, do primeiro print ao último ajuste. Gosto de decisão rápida e de ver o sistema rodando cedo, não só lá no final.",
-  tags: ["Next.js", "Automação com IA", "Produtos sob medida"],
+    "Sou desenvolvedor full stack. Toco cada projeto sozinho, entendo o problema, construo e ajusto até funcionar direito. Gosto de decisão rápida e de ver o sistema rodando logo.",
+  tags: ["Next.js", "Automação com IA", "Feito do zero"],
   status: "Disponível para novos projetos",
 };
 
 /** Seção "Sobre mim": título de uma linha (com uma palavra em destaque) + o antigo parágrafo-manifesto. */
 export const aboutManifesto = {
-  titleBefore: "Desenvolvimento orientado a ",
+  titleBefore: "O que importa é o ",
   titleHighlight: "resultado",
-  titleAfter: ", não a tecnologia pela tecnologia",
-  text: "Eu construo sistemas que trabalham enquanto você dorme. Cada automação é uma linha de produção silenciosa: recebe o pedido, processa, decide, entrega. Nada de retrabalho manual, nada de planilha perdida. Código robusto, testado e pensado para durar — a diferença entre um site bonito e uma operação que realmente funciona está nos detalhes que ninguém vê.",
+  titleAfter: ", não a tecnologia usada",
+  text: "Eu construo sistemas que trabalham enquanto você dorme. Cada automação recebe o pedido, processa e entrega sozinha. Nada de retrabalho manual, nada de planilha perdida. Eu testo tudo antes de entregar. Um site bonito não é o mesmo que uma operação que funciona. A diferença está nos detalhes que ninguém vê.",
 };
 
 export type Project = {
@@ -137,7 +137,6 @@ export const beforeAfter = {
 export type ServiceIcon = "presenca" | "automacao" | "sistemas";
 
 export type Service = {
-  n: string;
   icon: ServiceIcon;
   title: string;
   /** A dor do cliente, em 1 frase concreta. */
@@ -153,61 +152,58 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    n: "01",
     icon: "presenca",
     title: "Presença digital e conversão",
-    pain: "Cliente que não te acha no Google, ou acha e desconfia porque o site parece abandonado, fecha com o concorrente que apareceu primeiro.",
-    solution: "Monto um site rápido, com a cara do seu negócio, pensado para a pessoa entender em poucos segundos o que você faz e já saber como te chamar.",
+    pain: "Site parado ou feio passa a impressão errada. O cliente desconfia e vai pro concorrente.",
+    solution: "Monto um site rápido, com a cara do seu negócio. Em poucos segundos a pessoa entende o que você faz e já sabe como te chamar.",
     deliverables: [
       "Site no ar com domínio próprio",
       "Botão de WhatsApp com mensagem pronta",
       "Página preparada para aparecer no Google",
     ],
     idealFor: "Ideal para quem vive de indicação e Instagram e ainda não tem uma casa própria na internet.",
-    cta: "Solicitar orçamento →",
+    cta: "Pedir orçamento",
     waText: "Oi! Vi o serviço de Presença digital no seu site e quero um orçamento.",
   },
   {
-    n: "02",
     icon: "automacao",
     title: "Automação, chatbots e CRM",
-    pain: "Cliente que manda mensagem de noite e só recebe resposta no dia seguinte já comprou do concorrente que respondeu na hora.",
-    solution: "Monto um atendimento automático que qualifica quem chama, responde o básico sozinho e só te aciona quando realmente precisa de você.",
+    pain: "Quem responde só no dia seguinte perde venda pro concorrente que respondeu na hora.",
+    solution: "Monto um atendimento automático. Ele qualifica quem chama, resolve o básico sozinho e só te aciona quando precisa de verdade.",
     deliverables: [
       "Atendimento automático no WhatsApp",
       "Conversas organizadas num painel só seu",
       "Aviso automático quando um lead esfria",
     ],
     idealFor: "Ideal para quem perde venda porque não dá conta de responder todo mundo na hora.",
-    cta: "Solicitar orçamento →",
+    cta: "Pedir orçamento",
     waText: "Oi! Vi o serviço de Automação no seu site e quero um orçamento.",
   },
   {
-    n: "03",
     icon: "sistemas",
     title: "Sistemas sob medida",
-    pain: "Negócio que fecha o caixa numa planilha e só descobre o erro no fim do mês não consegue crescer com segurança.",
-    solution: "Construo o painel, a agenda ou o financeiro do seu jeito, sem te obrigar a encaixar o seu processo num sistema pronto que não combina com ele.",
+    pain: "Fechar caixa numa planilha esconde o erro até o fim do mês. Aí já é tarde.",
+    solution: "Construo o painel, a agenda ou o financeiro do seu jeito. Sem te obrigar a encaixar o processo num sistema pronto que não combina com ele.",
     deliverables: [
       "Painel com os números que importam pra você",
-      "Agenda ou financeiro sob medida",
+      "Agenda ou financeiro do seu jeito",
       "Treinamento rápido para usar sozinho",
     ],
     idealFor: "Ideal para quem já tentou sistema pronto e não encaixou no jeito que o negócio funciona.",
-    cta: "Solicitar orçamento →",
+    cta: "Pedir orçamento",
     waText: "Oi! Vi o serviço de Sistemas sob medida no seu site e quero um orçamento.",
   },
 ];
 
-export type HowItWorksStep = { n: string; title: string; text: string; timeframe: string };
+export type HowItWorksStep = { title: string; text: string; timeframe: string };
 
 export const howItWorks = {
   steps: [
-    { n: "01", title: "Conversa inicial", text: "Você me conta o problema, eu devolvo um plano claro e um prazo realista.", timeframe: "Dia 1" },
-    { n: "02", title: "Construção em ciclos", text: "Entrego partes funcionando toda semana, não só uma entrega lá no final.", timeframe: "Toda semana" },
-    { n: "03", title: "Lançamento e ajuste", text: "Coloco no ar, acompanho os primeiros dias e ajusto o que for preciso.", timeframe: "Dias seguintes" },
+    { title: "Conversa inicial", text: "Você me conta o problema, eu devolvo um plano claro e um prazo realista.", timeframe: "Dia 1" },
+    { title: "Construção em ciclos", text: "Toda semana você vê uma parte do sistema pronta e funcionando.", timeframe: "Toda semana" },
+    { title: "Lançamento e ajuste", text: "Coloco no ar, acompanho os primeiros dias e ajusto o que for preciso.", timeframe: "Dias seguintes" },
   ] as HowItWorksStep[],
-  cta: "Iniciar conversa agora",
+  cta: "Quero começar assim",
   waText: "Oi! Vi o \"Como funciona\" no seu site e quero começar uma conversa.",
 };
 
@@ -228,7 +224,7 @@ export const faq: FaqItem[] = [
   },
   {
     question: "Preciso entender de tecnologia para conversar com você?",
-    answer: "Não. Traduzo tudo para linguagem de negócio: o que o sistema resolve, o que ele custa e o que ele entrega — sem jargão técnico desnecessário.",
+    answer: "Não. Eu traduzo tudo pra linguagem de negócio: o que o sistema resolve, o que custa, o que entrega. Sem jargão técnico desnecessário.",
   },
   {
     question: "Você assina contrato e NDA?",
@@ -246,7 +242,7 @@ export type ChatMessage = {
 
 export const chatConversation: ChatMessage[] = [
   { from: "client", text: "Oi! Qual o valor do plano completo?", time: "09:14", step: 1 },
-  { from: "bot", text: "Olá! 👋 O plano completo sai por R$ 297/mês e inclui todas as funções premium.", time: "09:14", step: 2 },
+  { from: "bot", text: "Olá! O plano completo sai por R$ 297/mês e inclui todas as funções premium.", time: "09:14", step: 2 },
   { from: "client", text: "Perfeito, consigo agendar uma demonstração?", time: "09:15", step: 2 },
   { from: "bot", text: "Consigo sim! Tenho horário livre quinta às 15h ou sexta às 10h. Qual prefere?", time: "09:15", step: 3 },
   { from: "client", text: "Quinta às 15h está ótimo.", time: "09:16", step: 3 },
@@ -259,6 +255,6 @@ export const toastEvents = [
 ];
 
 export const seo = {
-  title: `${site.name} — Desenvolvedor Full Stack & Automações com IA`,
+  title: `${site.name} · Desenvolvedor Full Stack & Automações com IA`,
   description: "Desenvolvimento full stack, automações de atendimento e soluções com IA para negócios que precisam escalar sem aumentar o time.",
 };

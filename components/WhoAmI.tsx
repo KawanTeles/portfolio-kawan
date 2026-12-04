@@ -7,6 +7,7 @@ import { Reveal } from "./ui/Reveal";
 import { Button } from "./ui/Button";
 import { aboutIntro, site } from "@/data/site";
 import { usePrefersReducedMotion } from "@/lib/motion";
+import { Eyebrow } from "./ui/Eyebrow";
 
 const SOCIAL_ICONS: Record<string, string> = {
   GitHub:
@@ -58,10 +59,7 @@ export function WhoAmI() {
           </div>
 
           <Reveal delay={0.2} className="absolute -bottom-5 -right-4 flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-4 py-3 sm:-right-8">
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="absolute h-full w-full animate-pulse-ring rounded-full border border-[#39d98a]" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#39d98a]" />
-            </span>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#39d98a]" />
             <div>
               <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted">Status</p>
               <p className="font-body text-xs font-semibold text-text">{aboutIntro.status}</p>
@@ -70,8 +68,8 @@ export function WhoAmI() {
         </div>
 
         <div>
-          <Reveal as="span" className="block font-mono text-xs uppercase tracking-widest text-steel">
-            [02] QUEM SOU EU
+          <Reveal as="span" className="block">
+            <Eyebrow>QUEM SOU EU</Eyebrow>
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.02] text-text">

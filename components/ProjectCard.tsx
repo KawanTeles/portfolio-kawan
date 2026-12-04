@@ -9,21 +9,18 @@ import { cn } from "@/lib/utils";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
   className?: string;
   /** "compact": imagem ao lado do texto, usado na pilha "pastas" (sticky) do desktop.
    * Altura mínima (nunca fixa): se o conteúdo for maior que a tela, o card cresce e o pin se desfaz no fluxo normal. */
   variant?: "default" | "compact";
 };
 
-export function ProjectCard({ project, index, className, variant = "default" }: ProjectCardProps) {
+export function ProjectCard({ project, className, variant = "default" }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), { stiffness: 220, damping: 20 });
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), { stiffness: 220, damping: 20 });
-  const glowX = useTransform(mouseX, [-0.5, 0.5], ["0%", "100%"]);
-  const glowY = useTransform(mouseY, [-0.5, 0.5], ["0%", "100%"]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -73,9 +70,6 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
       )}
       <span className="absolute left-4 top-4 font-mono text-xs font-bold uppercase tracking-widest text-amber">
         {project.category}
-      </span>
-      <span className="absolute bottom-4 right-4 font-display text-6xl font-extrabold text-outline opacity-40">
-        {String(index + 1).padStart(2, "0")}
       </span>
     </div>
   );
@@ -135,14 +129,6 @@ export function ProjectCard({ project, index, className, variant = "default" }: 
         className
       )}
     >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background: `radial-gradient(240px circle at ${glowX} ${glowY}, rgba(255,106,26,0.18), transparent 70%)`,
-        }}
-      />
-
       {imageBlock}
       {contentBlock}
     </motion.article>

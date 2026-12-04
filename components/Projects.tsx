@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { projects, toastEvents, type Project } from "@/data/site";
 import { ProjectCard } from "./ProjectCard";
 import { Reveal } from "./ui/Reveal";
+import { Eyebrow } from "./ui/Eyebrow";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { fireToast } from "@/lib/toastBus";
 
@@ -38,7 +39,7 @@ function StackedCard({ project, index }: { project: Project; index: number }) {
       className="sticky flex min-h-[80svh] items-center justify-center px-6"
     >
       <motion.div style={{ scale, filter }} className="w-full max-w-5xl">
-        <ProjectCard project={project} index={index} variant="compact" className="w-full" />
+        <ProjectCard project={project} variant="compact" className="w-full" />
       </motion.div>
     </div>
   );
@@ -57,8 +58,8 @@ function StackedCards() {
 function FlatList() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 px-6">
-      {projects.map((p, i) => (
-        <ProjectCard key={p.slug} project={p} index={i} className="w-full" />
+      {projects.map((p) => (
+        <ProjectCard key={p.slug} project={p} className="w-full" />
       ))}
     </div>
   );
@@ -67,9 +68,9 @@ function FlatList() {
 function MobileCarousel() {
   return (
     <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [-webkit-overflow-scrolling:touch]">
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <div key={p.slug} className="snap-center">
-          <ProjectCard project={p} index={i} className="w-[85vw] shrink-0 sm:w-[420px]" />
+          <ProjectCard project={p} className="w-[85vw] shrink-0 sm:w-[420px]" />
         </div>
       ))}
     </div>
@@ -90,7 +91,7 @@ export function Projects() {
     <section id="projetos" className="relative py-28 sm:py-36">
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-steel">[05] PROJETOS</p>
+          <Eyebrow>PROJETOS</Eyebrow>
           <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
             Soluções que <span className="font-black text-orange">entregam resultado</span>
           </h2>
