@@ -35,7 +35,6 @@ export function MagneticButton({ href, children }: { href: string; children: Rea
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor-hover
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl bg-orange px-10 py-5 font-mono text-base font-bold uppercase tracking-wider text-[#0b0e11] shadow-glow transition-transform"

@@ -13,7 +13,6 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Conversar no WhatsApp"
-      data-cursor-hover
       style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom))" }}
       className="group fixed right-6 z-40 flex h-14 w-14 items-center justify-center"
     >

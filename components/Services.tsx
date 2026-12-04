@@ -60,7 +60,6 @@ function ServiceCardContent({ service }: { service: Service }) {
         href={waHref(service.waText)}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor-hover
         className="mt-6 inline-flex min-h-11 w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
       >
         {service.cta}

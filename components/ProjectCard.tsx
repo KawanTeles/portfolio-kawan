@@ -107,7 +107,6 @@ export function ProjectCard({ project, className, variant = "default" }: Project
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          data-cursor-hover
           className="mt-5 inline-flex w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
         >
           Ver site →
@@ -122,7 +121,6 @@ export function ProjectCard({ project, className, variant = "default" }: Project
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      data-cursor-hover
       className={cn(
         "group relative overflow-hidden rounded-2xl border border-line bg-surface",
         isCompact ? "flex flex-col lg:min-h-[66svh] lg:flex-row" : "flex flex-col",

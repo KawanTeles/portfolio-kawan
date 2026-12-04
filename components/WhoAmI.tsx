@@ -99,7 +99,6 @@ export function WhoAmI() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-cursor-hover
                   aria-label={s.label}
                   className="flex h-11 w-11 items-center justify-center text-muted transition-all hover:-translate-y-1 hover:text-orange"
                 >

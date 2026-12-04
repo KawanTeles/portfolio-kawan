@@ -4,7 +4,6 @@ import "./globals.css";
 import { site, seo } from "@/data/site";
 import { EmbersBg } from "@/components/EmbersBg";
 import { Spotlight } from "@/components/Spotlight";
-import { CustomCursor } from "@/components/CustomCursor";
 import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { SectionIndicator } from "@/components/SectionIndicator";
@@ -111,7 +110,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Preloader />
         <EmbersBg />
         <Spotlight />
-        <CustomCursor />
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[2] bg-noise bg-vignette bg-scanlines" />
 
         <Navbar />
