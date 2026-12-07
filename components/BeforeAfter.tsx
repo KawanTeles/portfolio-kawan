@@ -26,7 +26,7 @@ export function BeforeAfter() {
       <div className="mx-auto max-w-5xl px-6">
         <Reveal className="mb-14 text-center">
           <Eyebrow className="justify-center">TRANSFORMAÇÃO</Eyebrow>
-          <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
+          <h2 className="mt-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(2rem,6.5vw,3rem)]">
             Antes <span className="text-outline">×</span> <span className="font-black text-orange">Depois</span>
           </h2>
         </Reveal>
@@ -36,7 +36,7 @@ export function BeforeAfter() {
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-rust">Antes</p>
             <ul className="divide-y divide-line">
               {beforeAfter.before.map((item, i) => (
-                <Reveal key={item} as="li" index={i} className="flex items-center gap-3 py-4 text-sm text-muted">
+                <Reveal key={item} as="li" index={i} className="flex items-center gap-3 py-4 text-[15px] text-muted">
                   <CrossIcon />
                   {item}
                 </Reveal>
@@ -48,7 +48,7 @@ export function BeforeAfter() {
             <p className="mb-2 font-mono text-xs font-bold uppercase tracking-widest text-steel">Depois</p>
             <ul className="divide-y divide-line">
               {beforeAfter.after.map((item, i) => (
-                <Reveal key={item} as="li" index={i} className="flex items-center gap-3 py-4 text-sm text-text">
+                <Reveal key={item} as="li" index={i} className="flex items-center gap-3 py-4 text-[15px] text-text">
                   <CheckIcon />
                   {item}
                 </Reveal>

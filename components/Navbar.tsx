@@ -104,7 +104,11 @@ export function Navbar() {
             shrunk ? "bg-surface/80 py-2.5 backdrop-blur-md shadow-[0_1px_0_0_var(--orange)]" : "bg-surface/40 py-4 backdrop-blur-sm"
           )}
         >
-          <Link href="#hero" onClick={() => handleNavClick("hero")} className="font-mono text-sm font-bold tracking-widest text-text">
+          <Link
+            href="#hero"
+            onClick={() => handleNavClick("hero")}
+            className="flex min-h-11 min-w-11 items-center justify-center font-mono text-sm font-bold tracking-widest text-text"
+          >
             <span className="text-orange">[</span>{site.initials}<span className="text-orange">]</span>
           </Link>
 
@@ -188,7 +192,7 @@ export function Navbar() {
                       >
                         <span
                           className={cn(
-                            "font-display text-[40px] font-extrabold uppercase leading-none tracking-tight sm:text-[48px]",
+                            "font-display text-[38px] font-extrabold uppercase leading-none tracking-tight sm:text-[44px]",
                             isActive ? "text-orange" : "text-text"
                           )}
                         >
@@ -206,7 +210,7 @@ export function Navbar() {
                 href={waHref(site.whatsapp.message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-orange px-6 py-4 text-center font-mono text-sm font-bold uppercase tracking-wider text-[#0b0e11]"
+                className="flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-orange px-6 py-4 text-center font-mono text-[15px] font-bold uppercase tracking-wider text-[#0b0e11]"
               >
                 Falar no WhatsApp
               </Link>

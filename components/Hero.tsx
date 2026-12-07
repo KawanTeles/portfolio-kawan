@@ -44,7 +44,7 @@ export function Hero() {
           <Typewriter text="DISPONÍVEL PARA NOVOS PROJETOS" speed={28} />
         </p>
 
-        <h1 className="max-w-5xl font-display text-[clamp(2.75rem,13vw,7rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-text">
+        <h1 className="max-w-5xl font-display text-[clamp(2.4rem,11vw,3.4rem)] font-extrabold uppercase leading-[1.0] tracking-tight text-text md:text-[clamp(3.2rem,7vw,4.5rem)] lg:text-[clamp(2.75rem,13vw,7rem)] lg:leading-[0.95]">
           <span className="block overflow-hidden">
             <motion.span
               initial={{ y: "110%" }}
@@ -84,7 +84,7 @@ export function Hero() {
         </div>
 
         <Reveal delay={0.5}>
-          <p className="mx-auto mt-6 max-w-xl text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
+          <p className="mx-auto mt-6 max-w-[40ch] text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
             Construo sites, sistemas e automações pra negócio que precisa crescer sem aumentar o time. Toco cada
             projeto sozinho, sem depender de equipe grande.
           </p>

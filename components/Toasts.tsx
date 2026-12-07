@@ -50,7 +50,7 @@ export function Toasts() {
             <span className="h-2 w-2 shrink-0 rounded-full bg-amber" />
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-text">{current.title}</p>
-              <p className="font-mono text-[11px] text-muted">{current.detail}</p>
+              <p className="font-mono text-[12px] text-muted">{current.detail}</p>
             </div>
           </motion.div>
         )}

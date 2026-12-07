@@ -27,6 +27,21 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
+/** Detecta um breakpoint mínimo em px (padrão 1024, igual ao `lg` do Tailwind) e reage a mudanças em tempo real. */
+export function useIsDesktop(minWidth = 1024) {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${minWidth}px)`);
+    setIsDesktop(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, [minWidth]);
+
+  return isDesktop;
+}
+
 /** Easing e timing específicos do componente <Reveal> (entrada com leve tombo em 3D). */
 export const REVEAL_EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 export const REVEAL_DURATION = 0.8;

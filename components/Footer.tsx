@@ -25,7 +25,7 @@ export function Footer() {
   const time = useLocalTime(site.timezone);
 
   return (
-    <footer className="relative border-t border-line bg-surface/40 py-10">
+    <footer className="relative border-t border-line bg-surface/40 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 sm:flex-row sm:justify-between">
         <p className="font-mono text-xs text-muted">
           © {year} {site.name}. Todos os direitos reservados.

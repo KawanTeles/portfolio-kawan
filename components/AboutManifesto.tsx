@@ -23,7 +23,8 @@ export function AboutManifesto() {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.35"] });
-  const words = aboutManifesto.text.split(" ");
+  const text = aboutManifesto.paragraphs.join(" ");
+  const words = text.split(" ");
 
   return (
     <section id="sobre-mim" className="relative py-24 sm:py-32">
@@ -33,7 +34,7 @@ export function AboutManifesto() {
         </Reveal>
 
         <Reveal>
-          <h2 className="font-display text-[clamp(1.75rem,5.5vw,2.25rem)] font-extrabold uppercase leading-[1.05] text-text">
+          <h2 className="font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(1.75rem,5.5vw,2.25rem)]">
             {aboutManifesto.titleBefore}
             <span className="font-black text-orange">{aboutManifesto.titleHighlight}</span>
             {aboutManifesto.titleAfter}
@@ -42,9 +43,9 @@ export function AboutManifesto() {
 
         <div ref={ref} className="mt-10">
           {reducedMotion ? (
-            <p className="font-display text-2xl font-semibold leading-tight text-text sm:text-3xl">{aboutManifesto.text}</p>
+            <p className="max-w-[34ch] font-display text-2xl font-semibold leading-tight text-text sm:max-w-[40ch] sm:text-3xl">{text}</p>
           ) : (
-            <p className="font-display text-2xl font-semibold leading-tight sm:text-3xl">
+            <p className="max-w-[34ch] font-display text-2xl font-semibold leading-tight sm:max-w-[40ch] sm:text-3xl">
               {words.map((word, i) => (
                 <ManifestoWord key={`${word}-${i}`} word={word} index={i} total={words.length} progress={scrollYProgress} />
               ))}

@@ -18,7 +18,7 @@ type ButtonProps = {
  */
 export function Button({ children, href, variant = "primary", external = false, className }: ButtonProps) {
   const base =
-    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-2xl px-7 py-3.5 font-mono text-sm font-bold uppercase tracking-wider transition-all duration-300";
+    "group relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-2xl px-7 py-3.5 font-mono text-[15px] font-bold uppercase tracking-wider transition-all duration-300";
 
   const primary =
     "bg-orange text-[#0b0e11] hover:shadow-glow";

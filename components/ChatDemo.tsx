@@ -43,7 +43,7 @@ function Ticks() {
 /** Linha "PERGUNTA / RESPOSTA / ..." acima do chat. O passo atual acompanha a última mensagem revelada. */
 function StepTracker({ current }: { current: number }) {
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
+    <div className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-wider">
       {STEPS.map((label, i) => {
         const n = i + 1;
         const isActive = n === current;
@@ -77,7 +77,7 @@ function ChatBubble({ msg, isFinal }: { msg: ChatMessage; isFinal: boolean }) {
     >
       <div
         className={cn(
-          "rounded-2xl px-4 py-2.5 text-sm",
+          "rounded-2xl px-4 py-2.5 text-[15px]",
           msg.from === "client" ? "rounded-br-sm bg-orange text-[#0b0e11]" : "rounded-bl-sm bg-surface-2 text-text",
           isFinal && "border border-orange"
         )}
@@ -86,10 +86,10 @@ function ChatBubble({ msg, isFinal }: { msg: ChatMessage; isFinal: boolean }) {
       </div>
 
       {isFinal && (
-        <span className="px-1 font-mono text-[11px] font-bold uppercase tracking-wide text-[#39d98a]">✓ Agendado</span>
+        <span className="px-1 font-mono text-[12px] font-bold uppercase tracking-wide text-[#39d98a]">✓ Agendado</span>
       )}
 
-      <div className="flex items-center gap-1 px-1 font-mono text-[10px] text-muted">
+      <div className="flex items-center gap-1 px-1 font-mono text-[12px] text-muted">
         {msg.time}
         {msg.from === "client" && <Ticks />}
       </div>
@@ -204,12 +204,12 @@ export function ChatDemo() {
         <div>
           <Eyebrow>AUTOMAÇÃO</Eyebrow>
           <Reveal>
-            <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
+            <h2 className="mt-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(2rem,6.5vw,3rem)]">
               Atendimento <span className="font-black text-orange">automático</span> com IA
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-5 text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
+            <p className="mt-5 max-w-[42ch] text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
               Um agente de IA no WhatsApp qualifica quem chama, responde dúvidas e marca horário. Funciona 24 horas,
               mesmo se ninguém estiver online.
             </p>
@@ -225,8 +225,8 @@ export function ChatDemo() {
                 {site.initials}
               </span>
               <div>
-                <p className="font-body text-sm font-semibold text-text">Atendimento {site.name.split(" ")[0]}</p>
-                <p className="font-mono text-[10px] text-[#39d98a]">online</p>
+                <p className="font-body text-[15px] font-semibold text-text">Atendimento {site.name.split(" ")[0]}</p>
+                <p className="font-mono text-[12px] text-[#39d98a]">online</p>
               </div>
             </div>
 
@@ -261,7 +261,7 @@ export function ChatDemo() {
             <button
               type="button"
               onClick={handleReplay}
-              className="mt-4 font-mono text-xs uppercase tracking-wider text-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-orange"
+              className="mt-4 flex min-h-11 items-center font-mono text-[15px] uppercase tracking-wider text-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-orange"
             >
               Ver de novo
             </button>

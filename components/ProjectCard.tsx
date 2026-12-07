@@ -79,23 +79,23 @@ export function ProjectCard({ project, className, variant = "default" }: Project
       <h3 className={cn("font-display font-extrabold uppercase leading-tight text-text", isCompact ? "text-xl sm:text-2xl" : "text-2xl")}>
         {project.title}
       </h3>
-      <p className="mt-2 font-body text-sm text-muted">{project.description}</p>
+      <p className="mt-2 max-w-[42ch] font-body text-[15px] leading-[1.6] text-muted">{project.description}</p>
 
       <div className={cn("flex flex-col gap-3 border-t border-line pt-4", isCompact ? "mt-4" : "mt-5")}>
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-orange">Desafio</p>
-          <p className="mt-1 font-body text-sm text-muted">{project.challenge}</p>
+          <p className="font-mono text-[12px] font-bold uppercase tracking-widest text-orange">Desafio</p>
+          <p className="mt-1 max-w-[42ch] font-body text-[15px] leading-[1.6] text-muted">{project.challenge}</p>
         </div>
         <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-steel">Entrega</p>
-          <p className="mt-1 font-body text-sm text-muted">{project.delivery}</p>
+          <p className="font-mono text-[12px] font-bold uppercase tracking-widest text-steel">Entrega</p>
+          <p className="mt-1 max-w-[42ch] font-body text-[15px] leading-[1.6] text-muted">{project.delivery}</p>
         </div>
       </div>
 
       {project.tags.length > 0 && (
         <div className={cn("flex flex-wrap gap-2", isCompact ? "mt-4" : "mt-5")}>
           {project.tags.map((tag) => (
-            <span key={tag} className="font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span key={tag} className="font-mono text-[12px] uppercase tracking-wider text-muted">
               #{tag}
             </span>
           ))}
@@ -107,7 +107,7 @@ export function ProjectCard({ project, className, variant = "default" }: Project
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
+          className="mt-5 inline-flex min-h-11 w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
         >
           Ver site →
         </Link>

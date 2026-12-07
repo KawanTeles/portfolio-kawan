@@ -37,7 +37,7 @@ function FaqRow({ question, answer, index }: { question: string; answer: string;
             transition={{ duration: 0.35, ease: EASE_FORGE }}
             className={cn("overflow-hidden")}
           >
-            <p className="pb-5 pt-1 font-body text-sm text-muted sm:text-base">{answer}</p>
+            <p className="max-w-[42ch] pb-5 pt-1 font-body text-[15px] leading-[1.6] text-muted sm:text-base">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -51,7 +51,7 @@ export function FAQ() {
       <div className="relative z-10 mx-auto max-w-3xl px-6">
         <Reveal className="mb-14">
           <Eyebrow>FAQ</Eyebrow>
-          <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
+          <h2 className="mt-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(2rem,6.5vw,3rem)]">
             Perguntas <span className="font-black text-orange">frequentes</span>
           </h2>
         </Reveal>

@@ -92,7 +92,7 @@ export function Projects() {
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <Reveal>
           <Eyebrow>PROJETOS</Eyebrow>
-          <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
+          <h2 className="mt-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(2rem,6.5vw,3rem)]">
             Soluções que <span className="font-black text-orange">entregam resultado</span>
           </h2>
         </Reveal>

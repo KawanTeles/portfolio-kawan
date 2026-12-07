@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
-import Link from "next/link";
-import { services, site, type Service } from "@/data/site";
+import { services, servicesCta, site, type Service } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
 import { Eyebrow } from "./ui/Eyebrow";
-import { usePrefersReducedMotion } from "@/lib/motion";
+import { Button } from "./ui/Button";
+import { usePrefersReducedMotion, useIsDesktop } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** Janelas de progresso (0–1) em que cada card entra, dentro do scroll pinado. */
@@ -16,17 +16,8 @@ const WINDOWS: [number, number][] = [
   [0.55, 0.8],
 ];
 
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    setIsDesktop(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return isDesktop;
-}
+/** Janela de progresso em que o botão único de orçamento entra, após o último card. */
+const CTA_WINDOW: [number, number] = [0.8, 1];
 
 function waHref(text: string) {
   return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
@@ -40,9 +31,9 @@ function ServiceCardContent({ service }: { service: Service }) {
           {service.title}
         </h3>
 
-        <p className="mt-4 font-body text-sm text-muted">{service.pain}</p>
+        <p className="mt-4 max-w-[34ch] font-body text-[16px] leading-[1.6] text-muted">{service.pain}</p>
 
-        <p className="mt-4 font-body text-sm text-text sm:text-base">{service.solution}</p>
+        <p className="mt-4 max-w-[34ch] font-body text-[16px] leading-[1.6] text-text">{service.solution}</p>
 
         <ul className="mt-5 flex flex-col gap-1.5">
           {service.deliverables.map((d) => (
@@ -53,31 +44,34 @@ function ServiceCardContent({ service }: { service: Service }) {
           ))}
         </ul>
 
-        <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-muted">{service.idealFor}</p>
+        <p className="mt-4 max-w-[42ch] font-mono text-[12px] uppercase tracking-wider text-muted">{service.idealFor}</p>
       </div>
-
-      <Link
-        href={waHref(service.waText)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-flex min-h-11 w-fit items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-amber"
-      >
-        {service.cta}
-      </Link>
     </div>
   );
 }
 
-function PinnedCard({
-  service,
+/** Botão único de orçamento + microtexto, usado abaixo dos três cards (pinado e empilhado). */
+function ServicesCtaBlock() {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <Button href={waHref(servicesCta.waText)} external className="w-full justify-center lg:w-auto">
+        {servicesCta.label}
+      </Button>
+      <p className="mt-3 font-mono text-xs text-muted">{servicesCta.microtext}</p>
+    </div>
+  );
+}
+
+function PinnedReveal({
   progress,
   range,
   extraY = 0,
+  children,
 }: {
-  service: Service;
   progress: MotionValue<number>;
   range: [number, number];
   extraY?: number;
+  children: ReactNode;
 }) {
   const [start, end] = range;
   const opacity = useTransform(progress, [start, end], [0, 1]);
@@ -90,7 +84,7 @@ function PinnedCard({
     <motion.div
       style={{ opacity, y, rotateX, scale, filter, transformPerspective: 1100, transformOrigin: "50% 100%" }}
     >
-      <ServiceCardContent service={service} />
+      {children}
     </motion.div>
   );
 }
@@ -135,7 +129,7 @@ function PinnedServices() {
         <div className="mx-auto flex min-h-[calc(100svh-120px)] max-w-6xl flex-col justify-center">
           <div className="mb-10">
             <Eyebrow>SERVIÇOS</Eyebrow>
-            <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
+            <h2 className="mt-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(2rem,6.5vw,3rem)]">
               Como eu <span className="font-black text-orange">posso ajudar</span>
             </h2>
             <ProgressMarks progress={scrollYProgress} />
@@ -144,15 +138,22 @@ function PinnedServices() {
           <div className="grid grid-cols-3">
             {services.map((service, i) => (
               <div key={service.title} className={cn("px-6", i === 0 && "pl-0", i === services.length - 1 && "pr-0")}>
-                <PinnedCard
-                  service={service}
+                <PinnedReveal
                   progress={scrollYProgress}
                   range={WINDOWS[i]}
                   extraY={i === services.length - 1 ? 14 : 0}
-                />
+                >
+                  <ServiceCardContent service={service} />
+                </PinnedReveal>
               </div>
             ))}
           </div>
+
+          <PinnedReveal progress={scrollYProgress} range={CTA_WINDOW} extraY={14}>
+            <div className="mt-12">
+              <ServicesCtaBlock />
+            </div>
+          </PinnedReveal>
         </div>
       </div>
     </div>
@@ -164,18 +165,22 @@ function StackedServices() {
     <div className="lg:hidden">
       <Reveal>
         <Eyebrow>SERVIÇOS</Eyebrow>
-        <h2 className="mt-4 font-display text-[clamp(2rem,6.5vw,3rem)] font-extrabold uppercase leading-[1.05] text-text">
+        <h2 className="mt-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-extrabold uppercase leading-[1.05] text-text md:text-[clamp(2.4rem,5.5vw,3rem)] lg:text-[clamp(2rem,6.5vw,3rem)]">
           Como eu <span className="font-black text-orange">posso ajudar</span>
         </h2>
       </Reveal>
 
-      <div className="mt-10 flex flex-col gap-6 divide-y divide-line pb-8">
+      <div className="mt-10 flex flex-col gap-6 divide-y divide-line pb-2">
         {services.map((service, i) => (
           <Reveal key={service.title} index={i} className="pt-8 first:pt-0">
             <ServiceCardContent service={service} />
           </Reveal>
         ))}
       </div>
+
+      <Reveal index={services.length} className="mt-4">
+        <ServicesCtaBlock />
+      </Reveal>
     </div>
   );
 }

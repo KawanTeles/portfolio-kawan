@@ -22,7 +22,7 @@ export function CTAFinal() {
           </h2>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-6 max-w-xl text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
+          <p className="mt-6 max-w-[42ch] text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
             Me conta o que está travando sua operação hoje. Em até 1 dia útil eu te respondo com um diagnóstico
             inicial e os próximos passos.
           </p>
@@ -33,7 +33,7 @@ export function CTAFinal() {
         </div>
 
         <Reveal delay={0.3} className="mt-6">
-          <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider text-muted underline-offset-4 hover:text-orange hover:underline">
+          <a href={`mailto:${site.email}`} className="inline-flex min-h-11 max-w-[85vw] items-center break-words text-center font-mono text-xs uppercase tracking-wider text-muted underline-offset-4 hover:text-orange hover:underline">
             ou envie um e-mail: {site.email}
           </a>
         </Reveal>

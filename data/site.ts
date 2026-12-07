@@ -6,7 +6,7 @@
 export const site = {
   name: "Kawan Teles",
   initials: "KT",
-  role: "Desenvolvedor Full Stack & Automações com IA",
+  role: "Desenvolvedor em formação",
   roleWords: ["AUTOMAÇÕES", "SISTEMAS", "INTEGRAÇÕES"],
   location: "Arapiraca, AL · Remoto",
   /** Usada só no relógio ao vivo do rodapé. */
@@ -49,18 +49,24 @@ export const sectionAliases: Record<string, string> = {
 
 /** Seção "Quem sou eu": card de apresentação com foto. */
 export const aboutIntro = {
-  paragraph:
-    "Sou desenvolvedor full stack. Toco cada projeto sozinho, entendo o problema, construo e ajusto até funcionar direito. Gosto de decisão rápida e de ver o sistema rodando logo.",
+  paragraphs: [
+    "Sou desenvolvedor em formação e trabalho com desenvolvimento de sistemas, sites e automações com inteligência artificial. Conduzo cada projeto de forma independente, desde o entendimento do problema até o desenvolvimento, implementação e ajustes finais.",
+    "Gosto de soluções práticas, decisões rápidas e de transformar ideias em sistemas funcionais. Estou sempre aprendendo e aprimorando minhas habilidades para entregar projetos que realmente resolvam problemas.",
+  ],
   tags: ["Next.js", "Automação com IA", "Feito do zero"],
   status: "Disponível para novos projetos",
 };
 
-/** Seção "Sobre mim": título de uma linha (com uma palavra em destaque) + o antigo parágrafo-manifesto. */
+/** Seção "Sobre": título de uma linha (com uma palavra/trecho em destaque) + os parágrafos do texto. */
 export const aboutManifesto = {
-  titleBefore: "O que importa é o ",
-  titleHighlight: "resultado",
-  titleAfter: ", não a tecnologia usada",
-  text: "Eu construo sistemas que trabalham enquanto você dorme. Cada automação recebe o pedido, processa e entrega sozinha. Nada de retrabalho manual, nada de planilha perdida. Eu testo tudo antes de entregar. Um site bonito não é o mesmo que uma operação que funciona. A diferença está nos detalhes que ninguém vê.",
+  titleBefore: "Tecnologia boa é aquela que ",
+  titleHighlight: "faz a diferença",
+  titleAfter: ".",
+  paragraphs: [
+    "Acredito que desenvolver vai muito além de escrever códigos ou criar telas bonitas. É preciso pensar em quem vai utilizar cada solução e em como ela pode tornar uma tarefa mais simples, uma ideia possível ou um negócio mais organizado.",
+    "Valorizo a criatividade, a dedicação e a atenção aos detalhes. Gosto de aprender coisas novas, explorar possibilidades e encarar desafios que me façam evoluir.",
+    "Para mim, cada projeto é uma oportunidade de construir algo útil e fazer melhor do que antes.",
+  ],
 };
 
 export type Project = {
@@ -146,8 +152,6 @@ export type Service = {
   /** Exatamente 3 itens do que a pessoa recebe. */
   deliverables: [string, string, string];
   idealFor: string;
-  cta: string;
-  waText: string;
 };
 
 export const services: Service[] = [
@@ -162,8 +166,6 @@ export const services: Service[] = [
       "Página preparada para aparecer no Google",
     ],
     idealFor: "Ideal para quem vive de indicação e Instagram e ainda não tem uma casa própria na internet.",
-    cta: "Pedir orçamento",
-    waText: "Oi! Vi o serviço de Presença digital no seu site e quero um orçamento.",
   },
   {
     icon: "automacao",
@@ -176,8 +178,6 @@ export const services: Service[] = [
       "Aviso automático quando um lead esfria",
     ],
     idealFor: "Ideal para quem perde venda porque não dá conta de responder todo mundo na hora.",
-    cta: "Pedir orçamento",
-    waText: "Oi! Vi o serviço de Automação no seu site e quero um orçamento.",
   },
   {
     icon: "sistemas",
@@ -190,10 +190,15 @@ export const services: Service[] = [
       "Treinamento rápido para usar sozinho",
     ],
     idealFor: "Ideal para quem já tentou sistema pronto e não encaixou no jeito que o negócio funciona.",
-    cta: "Pedir orçamento",
-    waText: "Oi! Vi o serviço de Sistemas sob medida no seu site e quero um orçamento.",
   },
 ];
+
+/** Botão único de orçamento, abaixo dos três cards de Serviços. */
+export const servicesCta = {
+  label: "Pedir orçamento no WhatsApp",
+  waText: "Oi! Vi seus serviços no portfólio e quero pedir um orçamento.",
+  microtext: "Respondo no mesmo dia útil",
+};
 
 export type HowItWorksStep = { title: string; text: string; timeframe: string };
 
