@@ -27,8 +27,8 @@ export function AboutManifesto() {
   const words = text.split(" ");
 
   return (
-    <section id="sobre-mim" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-4xl px-6">
+    <section id="sobre-mim" className="relative py-[4.5rem]">
+      <div className="mx-auto max-w-[60rem] px-5 md:px-8 lg:px-6">
         <Reveal as="span" className="mb-6 block">
           <Eyebrow>SOBRE MIM</Eyebrow>
         </Reveal>
@@ -41,11 +41,11 @@ export function AboutManifesto() {
           </h2>
         </Reveal>
 
-        <div ref={ref} className="mt-10">
+        <div ref={ref} className="mt-4">
           {reducedMotion ? (
-            <p className="max-w-[34ch] font-display text-2xl font-semibold leading-tight text-text sm:max-w-[40ch] sm:text-3xl">{text}</p>
+            <p className="font-body text-[16px] leading-[1.65] text-text lg:text-[17px] lg:leading-[1.7]">{text}</p>
           ) : (
-            <p className="max-w-[34ch] font-display text-2xl font-semibold leading-tight sm:max-w-[40ch] sm:text-3xl">
+            <p className="font-body text-[16px] leading-[1.65] lg:text-[17px] lg:leading-[1.7]">
               {words.map((word, i) => (
                 <ManifestoWord key={`${word}-${i}`} word={word} index={i} total={words.length} progress={scrollYProgress} />
               ))}

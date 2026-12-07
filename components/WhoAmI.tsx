@@ -34,7 +34,7 @@ export function WhoAmI() {
 
   return (
     <section id="quem-sou-eu" className="relative py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-[0.8fr_1fr]">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-5 md:px-8 lg:grid-cols-[320px_1fr] lg:px-6">
         <div ref={frameRef} className="relative mx-auto w-full max-w-xs">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-surface saturate-[0.85]">
             <motion.div
@@ -81,16 +81,16 @@ export function WhoAmI() {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-[38ch] text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
+            <p className="mt-6 max-w-[46rem] font-body text-[16px] leading-[1.65] text-muted lg:text-[17px]">
               {aboutIntro.paragraphs.join(" ")}
             </p>
           </Reveal>
 
-          <Reveal delay={0.28} className="mt-5 font-mono text-xs uppercase tracking-wider text-muted">
+          <Reveal delay={0.38} className="mt-5 font-mono text-xs uppercase tracking-wider text-muted">
             {aboutIntro.tags.join(" / ")}
           </Reveal>
 
-          <Reveal delay={0.36} className="mt-8 flex flex-wrap items-center gap-8">
+          <Reveal delay={0.46} className="mt-8 flex flex-wrap items-center gap-8">
             <Button href="#projetos" variant="secondary">
               Ver projetos
             </Button>

@@ -8,6 +8,8 @@ export const site = {
   initials: "KT",
   role: "Desenvolvedor em formação",
   roleWords: ["AUTOMAÇÕES", "SISTEMAS", "INTEGRAÇÕES"],
+  /** Subtítulo usado no Hero e, também, como meta description (SEO/Open Graph). */
+  subtitle: "Faço sites, sistemas e automações para negócios. Você fala direto comigo, do primeiro contato até o último ajuste.",
   location: "Arapiraca, AL · Remoto",
   /** Usada só no relógio ao vivo do rodapé. */
   city: "Arapiraca",
@@ -261,5 +263,5 @@ export const toastEvents = [
 
 export const seo = {
   title: `${site.name} · Desenvolvedor Full Stack & Automações com IA`,
-  description: "Desenvolvimento full stack, automações de atendimento e soluções com IA para negócios que precisam escalar sem aumentar o time.",
+  description: site.subtitle,
 };

@@ -84,13 +84,12 @@ export function Hero() {
         </div>
 
         <Reveal delay={0.5}>
-          <p className="mx-auto mt-6 max-w-[40ch] text-balance font-body text-[17px] leading-[1.65] text-muted sm:text-lg">
-            Construo sites, sistemas e automações pra negócio que precisa crescer sem aumentar o time. Toco cada
-            projeto sozinho, sem depender de equipe grande.
+          <p className="mx-auto mt-6 max-w-[36ch] font-body text-[18px] leading-[1.65] text-muted lg:max-w-[44rem] lg:text-[20px]">
+            {site.subtitle}
           </p>
         </Reveal>
 
-        <Reveal delay={0.65} className="mt-9 flex flex-col gap-4 sm:flex-row">
+        <Reveal delay={0.65} className="mt-8 flex flex-col gap-4 sm:flex-row">
           <Button href="#projetos" variant="primary">Ver projetos</Button>
           <Button href="#contato" variant="secondary">Falar comigo</Button>
         </Reveal>
